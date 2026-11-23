@@ -1,5 +1,5 @@
 import networkx as nx
-from funkcija_c_ind import c_ind
+from funkcija_c_ind_networkx import c_ind
 import csv
 
 N = 32

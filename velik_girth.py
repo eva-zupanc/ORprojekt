@@ -5,7 +5,7 @@ import subprocess # Knjižnica, ki omogoča, da zaženemo drug program (tu nauty
 from pathlib import Path
 
 import networkx as nx # Knjižnica za delo z grafi
-from funkcija_c_ind import c_ind
+from funkcija_c_ind_networkx import c_ind
 
 
 # Stevila vozlisc, ki jih zelimo pregledati

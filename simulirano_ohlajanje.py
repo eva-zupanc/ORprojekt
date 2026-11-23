@@ -2,7 +2,7 @@ import networkx as nx
 import random
 import math
 
-from funkcija_c_ind import c_ind
+from funkcija_c_ind_networkx import c_ind
 
 
 # --- Pomožne funkcije za grafe ---

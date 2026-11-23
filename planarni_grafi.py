@@ -1,11 +1,11 @@
 import networkx as nx
-from funkcija_c_ind import c_ind
+from funkcija_c_ind_networkx import c_ind
 import csv
 import subprocess
 import os
 
 
-N = 20
+N = 22
 m = (N + 4) // 2
 
 if not os.path.exists(f"planarni/planarni{N}.g6"):
