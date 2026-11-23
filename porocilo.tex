@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{left=2.35cm,right=2.35cm,top=2.15cm,bottom=2.15cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setcounter{secnumdepth}{0}
+
+\newtheorem{proposition}{Domneva}
+
+\begin{document}
+\begin{center}
+    {\LARGE\bfseries Projekt 8: Inducirani 2-regularni podgrafi kubičnih grafov}\\[5pt]
+    {\large Predstavitev problema in načrt projektnega dela}
+\end{center}
+\vspace{3pt}
+
+\section{Namen in matematično ozadje}
+
+Cilj projektne naloge je bilo z računalniškimi metodami preučiti \emph{inducirane 2-regularne podgrafe kubičnih grafov}. Kubični graf
+je graf, v katerem ima vsako vozlišče natanko tri sosede. Podgraf, induciran z množico vozlišč
+$S$, označimo z $G[S]$; vsebuje vsa vozlišča iz $S$ in vse povezave prvotnega grafa med
+njimi. Podgraf je 2-regularen, kadar ima vsako njegovo vozlišče natanko dva soseda znotraj tega podgrafa.
+Tak podgraf je zato unija med seboj disjunktnih ciklov.
+
+Osrednja količina, ki smo jo računali, je
+\begin{equation}
+    c_{\mathrm{ind}}(G)
+    =\max\bigl\{|S|:\ S\subseteq V(G),\ G[S]\text{ je 2-regularen}\bigr\}.
+\end{equation}
+Pove nam, koliko vozlišč lahko največ izberemo, da bodo vsa izbrana vozlišča sestavljala inducirane cikle.
+Za kubični graf z $n=|V(G)|$ vozlišči nas je posebej zanimala razlika
+\[
+    \Delta(G)=c_{\mathrm{ind}}(G)-\frac{n}{2}.
+\]
+Ker je vsota stopenj $3n=2|E(G)|$, imajo kubični grafi sodo število vozlišč. Iskali smo kubične grafe,
+pri katerih je $\Delta(G)$ čim manjša, in z računalniškimi poskusi preverjali domnevo iz projektnih
+navodil: 
+
+\begin{proposition}
+    \label{domneva}
+    Če je $G$ kubični graf reda $n$, potem $c_{\mathrm{ind}}(G) \geq \frac{n}{2}$.
+\end{proposition}
+
+Pomembno je poudariti, da računanje na končnem številu primerov samo po sebi ne pomeni
+splošnega dokaza domneve, lahko pa odkrije protiprimer ali ponudi koristne ugotovitve.
+
+\section{Metoda: celoštevilsko linearno programiranje}
+
+Najprej smo razvili program za natančen izračun $c_{\mathrm{ind}}(G)$. Najdete ga v datoteki \verb|funkcija_c_ind.py|. Za vsako vozlišče $v$ smo uvedli binarno spremenljivko
+$x_v\in\{0,1\}$, ki pove, ali smo vozlišče izbrali v množico $S$. Nato se reši optimizacijski problem
+\begin{align*}
+    \text{maksimiziraj}\quad & \sum_{v\in V(G)}x_v,\\[-2pt]
+    \text{pri pogojih}\quad & \sum_{u\in N(v)}x_u\geq 2x_v
+    &&\text{za vsak }v\in V(G),\\[-2pt]
+    & \sum_{u\in N(v)}x_u\leq 3-x_v
+    &&\text{za vsak }v\in V(G).
+\end{align*}
+Tu $N(v)$ označuje množico sosedov vozlišča $v$. Če velja $x_v=1$, pogoja zahtevata, da ima $v$
+natanko dva izbrana soseda; s tem je $G[S]$ 2-regularen. Ciljna funkcija pa poskrbi, da je
+izbrana množica čim večja.
+
+Model smo implementirali v Pythonu, na primer s knjižnicama \texttt{NetworkX} za delo z grafi in
+\texttt{PuLP} oziroma drugim reševalnikom za celoštevilsko linearno programiranje. Program bo vrnil vrednost $c_{\mathrm{ind}}(G)$ in pripadajočo
+optimalno množico $S$. 
+
+\subsection{Preverjanje na osnovnih grafih}
+
+Najprej smo pravilnost delovanja programa preverili na nekaterih znanih kubičnih grafih v datoteki \verb|osnovni_grafi.py|. Pri tem smo
+preverili tudi, ali inducirani podgraf na izbrani množici vozlišč vsebuje samo vozlišča stopnje 2.
+
+Dobljeni rezultati so predstavljeni v tabeli~\ref{tab:osnovni}.
+
+\begin{table}[htbp]
+\centering
+\caption{Rezultati za osnovne kubične grafe}
+\label{tab:osnovni}
+\begin{tabular}{lccc}
+\hline
+Graf & $|V(G)|$ & $c_{\mathrm{ind}}(G)$ & $\Delta(G)$\\
+\hline
+$K_4$ & 4 & 3 & 1\\
+$K_{3,3}$ & 6 & 4 & 1\\
+Prizma & 6 & 4 & 1\\
+Petersenov graf & 10 & 6 & 1\\
+Franklinov graf & 12 & 6 & 0\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri prvih štirih grafih smo dobili vrednost $\Delta(G)=1$, pri Franklinovem grafu pa $\Delta(G)=0$.
+Franklinov graf tako predstavlja doslej najdeni primer z najmanjšo vrednostjo $\Delta(G)$ in nam daje zgornjo mejo 0 za najmanjšo možno vrednost te količine.
+Naš nadaljnji cilj je poiskati kubični graf, za katerega bi veljalo $\Delta(G)<0$, oziroma ugotoviti,
+ali takšen graf sploh obstaja. Zato smo raziskovanje nadaljevali na večjih in strukturno različnih družinah kubičnih grafov.
+
+\section{Računalniško raziskovanje posebnih družin grafov}
+
+Ker navodila navajajo, da so bili kubični grafi z največ 22 vozlišči že pregledani, smo pozornost usmerili predvsem
+na večje grafe. Preizkusili smo več posebej zanimivih družin: kubične grafe z velikim obsegom najkrajšega cikla
+(\emph{girth}), snarke, posplošene Petersenove grafe $P(n,k)$ in ravninske kubične grafe.
+
+Za grafe manjših redov smo uporabili generator \texttt{geng}, za večje grafe in grafe z večjim obsegom
+najkrajšega cikla pa tudi javno dostopne zbirke, na primer \emph{House of Graphs}.
+Za vsak pregledani graf smo izračunali $c_{\mathrm{ind}}(G)$ in vrednost
+\[
+\Delta(G) = c_{\mathrm{ind}}(G)-\frac{|V(G)|}{2}.
+\]
+Zabeležili smo primere z najmanjšimi vrednostmi $\Delta(G)$ in rezultate primerjali med posameznimi družinami grafov.
+
+\subsection{Snarki}
+
+V nadaljevanju smo pregledali snarke različnih redov s pomočjo datoteke \verb|snarki.py|. Pri grafih s 26 vozlišči smo posebej obravnavali
+primere z obsegom najkrajšega cikla vsaj 4 in vsaj 5.
+
+Rezultati so predstavljeni v tabeli~\ref{tab:snarki}.
+
+\begin{table}[htbp]
+\centering
+\caption{Rezultati preiskovanja snarkov}
+\label{tab:snarki}
+\begin{tabular}{cccc}
+\hline
+$|V(G)|$ & Število grafov &
+Najmanjša $\Delta$ & Število primerov\\
+\hline
+26 ($g\geq 5$) & 280 & 3 & 2\\
+26 ($g\geq 4$) & 1297 & 3 & 2\\
+28 & 2900 & 4 & 259\\
+30 & 28399 & 3 & 1\\
+32 & 293059 & 4 & 332\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri snarkih s 26 vozlišči smo v obeh skupinah našli najmanjšo vrednost $\Delta(G)=3$.
+Pri obsegu najkrajšega cikla vsaj 5 sta jo dosegla grafa s številkama 92 in 130, pri pogoju vsaj 4
+pa grafa s številkama 271 in 422.
+
+Pri 28 vozliščih je bila najmanjša najdena vrednost $\Delta(G)=4$, ki jo je doseglo 259 grafov.
+
+Posebej zanimiv rezultat smo dobili pri 30 vozliščih, kjer je med 28399 pregledanimi
+grafi vrednost $\Delta(G)=3$ dosegel samo graf s številko 22659, za katerega velja $c_{\mathrm{ind}}(G)=18$.
+
+Pri 32 vozliščih smo pregledali 293059 grafov, najmanjša najdena vrednost pa je bila ponovno $\Delta(G)=4$.
+
+Med pregledanimi snarki smo torej našli najmanjšo vrednost $\Delta(G)=3$.
+Rezultati kažejo, da se najmanjša vrednost z večanjem števila vozlišč ne povečuje nujno strogo monotono.
+
+\subsection{Kubični grafi z velikim obsegom najkrajšega cikla}
+
+Posebej smo obravnavali tudi kubične grafe, ki vsebujejo daljše najkrajše cikle.
+Zanimalo nas je, ali lahko tudi pri takšnih grafih najdemo majhne vrednosti $\Delta(G)$.
+
+Najprej smo pregledali grafe z obsegom najkrajšega cikla vsaj 5 in manjšim
+številom vozlišč. Generirali in pregledali smo jih s pomočjo datoteke \verb|velik_girth.py|.
+Rezultate prikazuje tabela~\ref{tab:girth5}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kubični grafi z obsegom najkrajšega
+cikla vsaj 5}
+\label{tab:girth5}
+\begin{tabular}{cccc}
+\hline
+$|V(G)|$ & Število grafov &
+Najmanjša $\Delta$ & Število primerov\\
+\hline
+16 & 49 & 2 & 15\\
+18 & 455 & 1 & 1\\
+20 & 5783 & 2 & 62\\
+22 & 90938 & 1 & 1\\
+24 & 1620479 & 2 & 20\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri grafih z 18 in 22 vozlišči smo našli po en graf z vrednostjo $\Delta(G)=1$.
+Pri 16, 20 in 24 vozliščih je bila najmanjša najdena vrednost enaka 2.
+
+Pri 24 vozliščih smo pregledali kar 1620479 grafov. Med njimi je 20 grafov doseglo najmanjšo vrednost $\Delta(G)=2$.
+
+Zaradi velikega števila grafov smo v nadaljevanju obravnavali tudi družine
+z večjim obsegom najkrajšega cikla, s čimer smo omejili število kandidatov.
+Datoteka za pregledovanje se imenuje \verb|velik_girth_6+.py|
+
+Rezultati teh pregledov so prikazani v tabeli~\ref{tab:girthvecji}.
+
+\begin{table}[htbp]
+\centering
+\caption{Rezultati za kubične grafe z večjim
+obsegom najkrajšega cikla}
+\label{tab:girthvecji}
+\begin{tabular}{ccccc}
+\hline
+$|V(G)|$ & $g\geq$ & Št. grafov &
+Najm. $\Delta$ & Št. primerov\\
+\hline
+24 & 6 & 7574 & 2 & 6\\
+26 & 6 & 181227 & 3 & 258\\
+30 & 7 & 546 & 5 & 12\\
+32 & 7 & 30368 & 5 & 4\\
+42 & 8 & 4337 & 6 & 1\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri grafih s 26 vozlišči in obsegom najkrajšega cikla vsaj 6 je bila najmanjša vrednost $\Delta(G)=3$.
+
+Pri grafih z obsegom najkrajšega cikla vsaj 7 smo tako pri 30 kot pri 32
+vozliščih dobili najmanjšo vrednost $\Delta(G)=5$.
+
+Pri 42 vozliščih in obsegu najkrajšega cikla vsaj 8 smo pregledali 4337 grafov.
+Samo eden izmed njih je dosegel najmanjšo vrednost $\Delta(G)=6$.
+
+Dobljeni rezultati nakazujejo, da je pri pregledanih družinah z večjim obsegom
+najkrajšega cikla najmanjša najdena vrednost $\Delta(G)$ praviloma večja.
+Pri tem je treba upoštevati, da smo primerjali tudi grafe različnih redov,
+zato iz rezultatov ne moremo sklepati o neposredni vzročni povezavi.
+
+\subsection{Posplošeni Petersenovi grafi}
+
+Preizkusili smo tudi posplošene Petersenove grafe $P(n,k)$, ki imajo $2n$ vozlišč.
+Datoteko najdete pod imenom \verb|petersenovi_grafi.py|
+
+Pregledali smo različne vrednosti parametrov $n$ in $k$, pri čemer smo
+pri danem $n$ upoštevali izbrane vrednosti $k$ do približno polovice $n$.
+
+V prvem pregledu, za $n$ od 12 do 30, smo najmanjšo vrednost $\Delta(G)=3$ našli pri grafih
+\[
+P(13,2),\quad P(13,3),\quad
+P(13,4),\quad P(13,6).
+\]
+
+Pri vseh štirih grafih smo dobili
+\[
+c_{\mathrm{ind}}(G)=16,
+\qquad \Delta(G)=3.
+\]
+
+V nadaljevanju smo pregledali še grafe za $n$ od 31 do 34, torej grafe z največ 68 vozlišči.
+
+Najmanjšo vrednost v tem območju sta dosegla grafa
+\[
+P(31,2)\quad\text{in}\quad P(31,15),
+\]
+pri katerih velja
+\[
+c_{\mathrm{ind}}(G)=40,
+\qquad \Delta(G)=9.
+\]
+
+Ker so bile najmanjše najdene vrednosti pri večjih pregledanih parametrih
+precej višje kot pri manjših grafih, smo nadaljnje preiskovanje te družine opustili.
+
+Pri tem ne trdimo, da vrednost $\Delta(G)$ za vse posplošene
+Petersenove grafe monotono narašča, temveč zgolj, da v pregledanem območju
+večji grafi niso dali boljšega rezultata.
+
+\subsection{Ravninski kubični grafi}
+
+Nazadnje smo obravnavali še ravninske kubične grafe v datoteki \verb|planarni_grafi.py|.
+
+Pri grafih z 18 vozlišči smo pregledali 1249 grafov. Najmanjšo vrednost
+$\Delta(G)=2$ sta dosegla grafa s številkama 166 in 215. Za oba je veljalo
+$c_{\mathrm{ind}}(G)=11$.
+
+Pri grafih z 20 vozlišči smo pregledali 7595 grafov. Najmanjšo vrednost
+$\Delta(G)=2$ so dosegli štirje grafi, in sicer grafi s številkami
+4150, 4198, 7272 in 7279. Zanje je veljalo $c_{\mathrm{ind}}(G)=12$.
+
+Pregled smo nadaljevali še za grafe z \underline{\hspace{1cm}} vozlišči.
+Pregledali smo \underline{\hspace{1.5cm}} grafov, najmanjša najdena vrednost
+pa je bila $\Delta(G)=\underline{\hspace{0.8cm}}$.
+
+To vrednost je doseglo \underline{\hspace{1cm}} grafov.
+
+Na podlagi pregledanih ravninskih kubičnih grafov smo ugotovili, da \underline{\hspace{5cm}}.
+
+
+\subsection{Primerjava rezultatov}
+
+V tabeli~\ref{tab:primerjava} so zbrane najmanjše najdene vrednosti $\Delta(G)$ za posamezne
+družine kubičnih grafov.
+
+\begin{table}[htbp]
+\centering
+\caption{Primerjava najmanjših najdenih vrednosti
+po družinah grafov}
+\label{tab:primerjava}
+\begin{tabular}{lcc}
+\hline
+Družina grafov & Najm. $\Delta$ & $|V(G)|$\\
+\hline
+Osnovni primeri & 0 & 12\\
+Snarki & 3 & 26, 30\\
+Girth vsaj 5 & 1 & 18, 22\\
+Girth vsaj 6 & 2 & 24\\
+Girth vsaj 7 & 5 & 30, 32\\
+Girth vsaj 8 & 6 & 42\\
+Posplošeni Petersenovi grafi & 3 & 26\\
+Ravninski kubični grafi & 2 & 18, 20\\
+\hline
+\end{tabular}
+\end{table}
+
+Med vsemi pregledanimi grafi smo najmanjšo vrednost $\Delta(G)=0$ dobili pri Franklinovem grafu.
+Pri ostalih obravnavanih družinah negativnih vrednosti $\Delta(G)$ nismo našli.
+
+\subsection{Sklepne ugotovitve}
+
+Z računalniškim preiskovanjem različnih družin kubičnih grafov nismo našli primera,
+za katerega bi veljalo $\Delta(G)<0$. Rezultati nakazujejo, da bi lahko za vse
+kubične grafe veljalo $\Delta(G)\geq 0$, vendar računalniško preiskovanje
+te domneve ne dokazuje, zaenkrat pa niti ne zanika.
+
+\section{Simulirano ohlajanje}
+%\section{Iskanje zahtevnejših primerov}
+%
+%Za večje rede, okvirno $24\leq n\leq 60$, smo uporabili tudi hevristično iskanje s \emph{simuliranim ohlajanjem}
+%(angl. \emph{simulated annealing}). Začeli smo s povezanim enostavnim kubičnim grafom, nato pa smo s preklopi
+%povezav ustvarjali nove kubične grafe. Pri tem smo pazili, da graf ostane enostaven, povezan in
+%3-regularen.
+%
+%Cilj iskanja bo zmanjševanje vrednosti $\Delta(G)$. Ker ta pri fiksnem $n$ zavzame le malo celoštevilskih
+%vrednosti, smo dodali še pomožni kriterij, na primer število kratkih induciranih ciklov, da
+%iskanje lažje razlikuje med podobno dobrimi kandidati. Za vsak obravnavani red grafa bomo poskusili poiskati
+%najmanjšo doseženo vrednost $\Delta(G)$, shranili ustrezne grafe in jih primerjali s trilobiti ter Franklinovim grafom.
+%
+%\section{Način primerjave in preverjanje zanesljivosti}
+%
+%Pri rezultatih bomo dosledno ločevali med \emph{natančnim izračunom} optimuma za posamezen graf in \emph{hevristično najdenim}
+%grafom z majhno vrednostjo $\Delta(G)$. Simulirano ohlajanje ne zagotavlja, da smo našli najboljši graf med
+%vsemi kubičnimi grafi danega reda. Zato bomo poskuse z različnimi začetnimi grafi in naključnimi semeni
+%večkrat ponovili, zanimive kandidate pa vedno dodatno ovrednotili z natančnim celoštevilskim modelom.
+%
+%Za primerljivost poskusov bomo shranjevali red grafa, njegovo družino, vrednosti $c_{\mathrm{ind}}(G)$ in $\Delta(G)$, izbrano množico
+%vozlišč $S$ ter po možnosti tudi čas računanja. Posebej pomembne grafe bomo shranili v kompaktni
+%obliki, na primer v zapisu \texttt{graph6}, kar bo omogočalo ponovno preverjanje in prikaz najdenih primerov.
+
+\section{Sklepi in zaključno poročilo}
+
+%Končni rezultat projekta bo delujoč program za izračun $c_{\mathrm{ind}}(G)$, skupaj z računalniškimi poskusi na izbranih
+%družinah grafov in z rezultati hevrističnega iskanja. Pripraviti želimo preglednico najmanjših najdenih vrednosti $\Delta(G)$ po
+%številu vozlišč, opise oziroma zapise najbolj zanimivih grafov ter primerjavo s poznanimi primeri. Če bomo
+%našli protiprimer domnevi \ref{domneva}, ga bomo posebej izpostavili in preverili z natančnim optimizacijskim postopkom. 
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Najmanjše najdene vrednosti $\Delta(G)$
+pri pregledanih kubičnih grafih}
+\label{tab:rezultati}
+
+\begin{tabular}{lccc}
+\hline
+Graf oziroma družina & $n$ & $c_{\mathrm{ind}}(G)$ & $\Delta(G)$ \\
+\hline
+\multicolumn{4}{l}{\textbf{Osnovni grafi}} \\
+\hline
+$K_4$ & 4 & 3 & 1 \\
+$K_{3,3}$ & 6 & 4 & 1 \\
+Prizma & 6 & 4 & 1 \\
+Petersenov graf & 10 & 6 & 1 \\
+Franklinov graf & 12 & 6 & 0 \\
+\hline
+\multicolumn{4}{l}{\textbf{Girth vsaj 5}} \\
+\hline
+Girth vsaj 5 & 18 & 10 & 1 \\
+Girth vsaj 5 & 22 & 12 & 1 \\
+\hline
+\multicolumn{4}{l}{\textbf{Ravninski kubični grafi}} \\
+\hline
+Ravninski graf & 18 & 11 & 2 \\
+Ravninski graf & 20 & 12 & 2 \\
+\hline
+\multicolumn{4}{l}{\textbf{Posplošeni Petersenovi grafi}} \\
+\hline
+$P(13,2)$, $P(13,3)$, $P(13,4)$, $P(13,6)$
+& 26 & 16 & 3 \\
+\hline
+\multicolumn{4}{l}{\textbf{Snarki}} \\
+\hline
+Snarki & 26 & 16 & 3 \\
+Snark 22659 & 30 & 18 & 3 \\
+\hline
+\multicolumn{4}{l}{\textbf{Girth vsaj 8}} \\
+\hline
+Girth vsaj 8 & 42 & 27 & 6 \\
+\hline
+\end{tabular}
+\end{table}
+
+\end{document}

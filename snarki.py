@@ -2,7 +2,7 @@ import networkx as nx
 from funkcija_c_ind import c_ind
 import csv
 
-N = 30
+N = 32
 grafi = nx.read_graph6(f"snarki/snarki{N}.g6")
 
 print("Stevilo grafov:", len(grafi))
@@ -59,3 +59,17 @@ print("Stevilo grafov z najmanjso delto:", len(najboljsi_grafi))
 # Stevilo pregledanih grafov: 2900
 # Najmanjsa delta: 4
 # Stevilo grafov z najmanjso delto: 259
+
+# N = 30
+# NAJMANJSA NAJDENA DELTA:
+# Snark 22659: n=30, c_ind=18, delta=3
+# POVZETEK:
+# Stevilo pregledanih grafov: 28399
+# Najmanjsa delta: 3
+# Stevilo grafov z najmanjso delto: 1
+
+# N = 32
+# POVZETEK:
+# Stevilo pregledanih grafov: 293059
+# Najmanjsa delta: 4
+# Stevilo grafov z najmanjso delto: 332
