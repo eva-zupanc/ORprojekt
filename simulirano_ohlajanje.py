@@ -1,165 +1,183 @@
 import networkx as nx
 import random
 import math
+import time
 
 from funkcija_c_ind_networkx import c_ind
 
 
-# --- Pomožne funkcije za grafe ---
-
-def je_povezan_in_kubicen(G):
-    """Preveri, ali je graf povezan in ali imajo vsa vozlišča stopnjo 3."""
-    if not nx.is_connected(G):
-        return False
-    for node in G.nodes():
-        if G.degree(node) != 3:
-            return False
-    return True
+# --- Pomozne funkcije za grafe ---
 
 def nakljucni_kubicen_graf(n):
-    """Generira naključen povezan kubičen graf z n vozlišči."""
-    if n % 2 != 0 or n < 4:     
-    # sodost števila vozlišč izhaja iz leme o rokovanju (stopnja(G) * n = 3 * n mora biti sodo, torej mora biti n sodo)
+    """Generira nakljucen povezan kubicen graf z n vozlisci."""
+    if n % 2 != 0 or n < 4:
+        # sodost n izhaja iz leme o rokovanju (3 * n mora biti sodo)
         raise ValueError("n mora biti sodo in vsaj 4.")
-    # Uporabimo networkx generator, nato preverimo pogoje
     while True:
         G = nx.random_regular_graph(3, n)
         if nx.is_connected(G):
             return G
 
-def preklop_povezav(G):
-    """
-    Izvede 2-switch (preklop povezav) na kopiji grafa G.
-    Vrne nov graf ali None, če preklop ni mogoč.
-    """
-    H = G.copy()
-    edges = list(H.edges())
-    
-    # Poskusimo najti dve povezavi, ki se ne dotikata
-    for _ in range(100):
-        e1, e2 = random.sample(edges, 2)
-        u, v = e1
-        x, y = e2
-        
-        # Zagotovimo, da so 4 vozlišča različna
-        if len({u, v, x, y}) < 4:
-            continue
-            
-        # Preverimo, ali nova povezava že obstaja
-        if H.has_edge(u, x) or H.has_edge(v, y):
-            continue
-            
-        # Izvedemo preklop: odstranimo e1, e2 in dodamo (u,x), (v,y)
-        H.remove_edge(u, v)
-        H.remove_edge(x, y)
-        H.add_edge(u, x)
-        H.add_edge(v, y)
-        
-        # Preverimo, ali je graf še vedno povezan
-        if nx.is_connected(H):
-            return H
-        else:
-            # Če ni povezan, razveljavimo in poskusimo znova
-            H = G.copy()
-            
-    return None
+
+def kljuc_grafa(G):
+    """Ceneni (oznaceni) kljuc grafa za predpomnilnik: mnozica urejenih povezav."""
+    return frozenset((u, v) if u < v else (v, u) for u, v in G.edges())
+
 
 def prestej_kratke_cikle(G, max_dolzina=5):
     """
-    Prešteje inducirane cikle dolžine 3, 4, ..., max_dolzina.
-    Vrnemo skupno število.
+    Prestej inducirane cikle dolzin 3..max_dolzina.
+    Lastna DFS enumeracija: vsak cikel se steje z najmanjsim vozliscem kot
+    zacetkom, v dveh smereh (zato na koncu delimo z 2). V kubicnem grafu je
+    vejanje najvec 2, zato je to zelo hitro.
     """
-    st_kratkih = 0
-    # networkx.find_cycles vrne vse cikle, mi pa filtriramo po dolžini
-    for cycle in nx.simple_cycles(G, length_bound=max_dolzina):
-        if 3 <= len(cycle) <= max_dolzina:
-            st_kratkih += 1
-    return st_kratkih
+    adj = {v: set(G.neighbors(v)) for v in G.nodes()}
+    stevec = 0
 
-def izracunaj_ceno(G, n, beta=0.5):
+    for start in adj:
+        pot = [start]
+        v_poti = {start}
+
+        def dfs(zadnji):
+            nonlocal stevec
+            for w in adj[zadnji]:
+                if w == start:
+                    d = len(pot)
+                    if d >= 3 and d >= 3:
+                        # cikel pot[0..d-1]; preveri, da ni tetiv
+                        # (stevilo povezav znotraj vozlisc == d)
+                        st = 0
+                        for a in pot:
+                            st += len(adj[a] & v_poti)
+                        if st == 2 * d:
+                            stevec += 1
+                    continue
+                if w < start or w in v_poti or len(pot) >= max_dolzina:
+                    continue
+                pot.append(w)
+                v_poti.add(w)
+                dfs(w)
+                pot.pop()
+                v_poti.remove(w)
+
+        dfs(start)
+
+    return stevec // 2
+
+
+# --- Preklop povezav (na mestu, z razveljavitvijo) ---
+
+def preklop_povezav(G, poskusi=100):
     """
-    Izračuna skupno 'ceno' grafa.
-    Primarni del: Delta(G) = c_ind(G) - n/2
-    Sekundarni del: beta * (število kratkih ciklov)
+    Izvede 2-switch NA MESTU na G. Vrne (u, v, x, y), kjer sta bili povezavi
+    (u,v), (x,y) zamenjani z (u,x), (v,y); ali None, ce preklop ni mogoc.
+    Graf ostane enostaven, kubicen in povezan.
     """
-    cind, _ = c_ind(G)
-    delta = cind - (n / 2)
-    
-    if beta > 0:
-        st_ciklov = prestej_kratke_cikle(G, max_dolzina=5)
-        return delta + (beta * st_ciklov), delta, st_ciklov
+    edges = list(G.edges())
+    if len(edges) < 2:
+        return None
+
+    for _ in range(poskusi):
+        e1, e2 = random.sample(edges, 2)
+        u, v = e1 if random.random() < 0.5 else (e1[1], e1[0])
+        x, y = e2 if random.random() < 0.5 else (e2[1], e2[0])
+
+        if len({u, v, x, y}) < 4:
+            continue
+        if G.has_edge(u, x) or G.has_edge(v, y):
+            continue
+
+        G.remove_edge(u, v)
+        G.remove_edge(x, y)
+        G.add_edge(u, x)
+        G.add_edge(v, y)
+
+        if nx.is_connected(G):
+            return (u, v, x, y)
+
+        razveljavi_preklop(G, (u, v, x, y))
+
+    return None
+
+
+def razveljavi_preklop(G, preklop):
+    u, v, x, y = preklop
+    G.remove_edge(u, x)
+    G.remove_edge(v, y)
+    G.add_edge(u, v)
+    G.add_edge(x, y)
+
+
+# --- Ocena grafa s predpomnilnikom ---
+
+def oceni(G, n, beta, predpomnilnik, statistika):
+    """Vrne (f, delta, (c_ind, S), st_ciklov). Rezultati so predpomnjeni po grafu."""
+    k = kljuc_grafa(G)
+    if k in predpomnilnik:
+        statistika['zadetki'] += 1
+        cind_S, cikli = predpomnilnik[k]
     else:
-        return delta, delta, 0
+        t0 = time.time()
+        cind_S = c_ind(G)          # par (c_ind, S)
+        statistika['cas_cind'] += time.time() - t0
+        statistika['st_cind'] += 1
+        cikli = prestej_kratke_cikle(G, 5) if beta > 0 else 0
+        predpomnilnik[k] = (cind_S, cikli)
+
+    delta = cind_S[0] - n / 2
+    return delta + beta * cikli, delta, cind_S, cikli
 
 
 # --- Glavna funkcija simuliranega ohlajanja ---
 
-def simulirano_ohlajanje(n, zacetna_temp=1.0, koncna_temp=0.01, ohlajanje=0.9999, iteracij=10000, seme=None, beta=0.5):
+def simulirano_ohlajanje(n, T0=1.0, T_min=0.15, alpha=0.995, L=50,
+                         seme=None, beta=0.05):
     """
-    Izvaja simulirano ohlajanje za iskanje kubičnega grafa z n vozlišči 
-    in čim manjšo vrednostjo Delta(G).
+    Simulirano ohlajanje po kubicnih grafih z n vozlisci.
+    Cena: f = (c_ind - n/2) + beta * (st. kratkih induciranih ciklov).
+    Najboljsi graf se izbere leksikografsko: najprej najmanjsa delta,
+    nato najmanj ciklov.
     """
     if seme is not None:
         random.seed(seme)
 
-    # 1. Začetno stanje    
-    trenutni_graf = nakljucni_kubicen_graf(n)
-    cena_trenutna, delta_trenutni, cikli_trenutni = izracunaj_ceno(trenutni_graf, n, beta)
-    
-    najboljsi_graf = trenutni_graf.copy()
-    najboljsa_cena = cena_trenutna
-    najboljsi_delta = delta_trenutni
-    najboljsi_cikli = cikli_trenutni
-    najboljsi_cind, _ = c_ind(najboljsi_graf)
+    statistika = {'st_cind': 0, 'cas_cind': 0.0, 'zadetki': 0}
+    predpomnilnik = {}
 
-    T = zacetna_temp
-    
-    for i in range(iteracij):
-        # 2. Generiraj sosednje stanje (nov graf)
-        nov_graf = preklop_povezav(trenutni_graf)
-        if nov_graf is None:
-            continue
-            
-        cena_nova, delta_nov, cikli_nov = izracunaj_ceno(nov_graf, n, beta)
+    x = nakljucni_kubicen_graf(n)
+    f_x, delta_x, cind_x, cikli_x = oceni(x, n, beta, predpomnilnik, statistika)
 
-        # 3. Razlika v ciljni funkciji (tj. ceni)
-        razlika = cena_nova - cena_trenutna
-        
-        # 4. Odločitev o sprejemu (Metropolisov kriterij)
-        # Metropolisov kriterij: koda začasno sprejme slabši graf od trenutnega, kar ji odpre pot do iskanja povsem drugačnih struktur grafov
-        if razlika < 0:
-            sprejmi = True
-        else:
-            verjetnost = math.exp(-razlika / T) if T > 0 else 0
-            sprejmi = random.random() < verjetnost
-            
-        if sprejmi:
-            trenutni_graf = nov_graf
-            cena_trenutna = cena_nova
-            delta_trenutni = delta_nov
+    x_best = x.copy()
+    best = (delta_x, cikli_x, cind_x)   # cind_x je par (c_ind, S)
 
-            # Posodobi najboljšega, če je potrebno
-            if cena_trenutna < najboljsa_cena:
-                najboljsa_cena = cena_trenutna
-                najboljsi_delta = delta_trenutni
-                najboljsi_cikli = cikli_nov
-                najboljsi_graf = trenutni_graf.copy()
-                najboljsi_cind = c_ind(najboljsi_graf)
-        
-        # 5. Znižaj temperaturo
-        T = max(koncna_temp, T * ohlajanje)
-            
-    # Vrnemo slovar z vsemi pomembnimi podatki
-    graph6_zapis = nx.to_graph6_bytes(najboljsi_graf, header=False).decode('ascii').strip()
+    T = T0
+    while T > T_min:
+        for _ in range(L):
+            preklop = preklop_povezav(x)
+            if preklop is None:
+                continue
+
+            f_y, delta_y, cind_y, cikli_y = oceni(x, n, beta, predpomnilnik, statistika)
+            delta_f = f_y - f_x
+
+            if delta_f <= 0 or random.random() < math.exp(-delta_f / T):
+                f_x, delta_x, cind_x, cikli_x = f_y, delta_y, cind_y, cikli_y
+                if (delta_x, cikli_x) < best[:2]:
+                    x_best = x.copy()
+                    best = (delta_x, cikli_x, cind_x)
+            else:
+                razveljavi_preklop(x, preklop)
+        T *= alpha
+
     return {
         'n': n,
-        'zacetna_temp': zacetna_temp,
-        'koncna_temp': koncna_temp,
-        'ohlajanje': ohlajanje,
-        'iteracij': iteracij,
+        'T0': T0,
+        'T_min': T_min,
+        'alpha': alpha,
+        'L': L,
         'seme': seme,
-        'c_ind': najboljsi_cind,
-        'delta': najboljsi_delta,
-        'st_kratkih_ciklov': najboljsi_cikli,
-        'graph6': graph6_zapis
+        'st_kratkih_ind_ciklov': best[1],
+        'c_ind': (best[2][0], sorted(best[2][1])),
+        'delta': best[0],
+        'graph6': nx.to_graph6_bytes(x_best, header=False).decode('ascii').strip(),
     }
