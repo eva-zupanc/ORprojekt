@@ -17,10 +17,10 @@ from funkcija_c_ind_networkx import c_ind
 # ============================================================================
 # NASTAVITVE: tukaj izberemo, kaj zelimo pregledati.
 # ============================================================================
-DRUZINA = "planarni"  # Moznosti: "planarni", "snarki", "girth_geng", "girth_zbirka", "petersenovi".
-N = 24  # Stevilo vozlisc za izbrano druzino; pri Petersenovih grafih se uporablja PETERSEN_N.
-GIRTH = 6  # Najmanjsi girth v imenu datoteke za "girth_zbirka"; ne filtrira grafov samodejno.
-PETERSEN_N = range(31, 35)  # Ustvari P(n,k) za n=31,32,33,34; tak graf ima 2*n vozlisc.
+DRUZINA = "petersenovi"  # Moznosti: "planarni", "snarki", "girth_geng", "girth_zbirka", "petersenovi".
+N = 32  # Stevilo vozlisc za izbrano druzino; pri Petersenovih grafih se uporablja PETERSEN_N.
+GIRTH = 8  # Najmanjsi girth v imenu datoteke za "girth_zbirka"; ne filtrira grafov samodejno.
+PETERSEN_N = range(20,31)  # Ustvari P(n,k) za n=31,32,33,34; tak graf ima 2*n vozlisc.
 PREPISI_REZULTATE = False  # False: ne prepisuj obstojecega CSV; True: ponovno izracunaj in prepisi.
 PREVERI_2_REGULARNOST = True  # Preveri, ali je dobljeni inducirani podgraf na S 2-regularen.
 IZPIS_VSAKIH = 1000  # Po toliko obdelanih grafih izpisi napredek in zapisi medpomnilnik CSV na disk.
@@ -72,9 +72,10 @@ def pripravi_podatke():
         pot_csv = MAPA / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"  # Izhodna datoteka CSV.
 
     elif DRUZINA == "girth_geng":  # Za girth vsaj 5 grafe po potrebi ustvarimo z nauty-geng.
-        pot_g6 = MAPA / f"grafi{N}.g6"  # Vhodna datoteka v glavni mapi (kot v stari kodi).
-        pot_csv = MAPA / f"rezultati_girth{N}.csv"  # Izhodna datoteka v glavni mapi.
+        pot_g6 = MAPA / "girth_geng" / f"grafi{N}.g6"
+        pot_csv = MAPA / "girth_geng" / f"rezultati_girth{N}.csv"
         if not pot_g6.exists():  # Ce grafov se ni na disku, jih generiramo.
+            pot_g6.parent.mkdir(parents=True, exist_ok=True)
             print(f"Generiram kubicne grafe z girth >= 5, n={N} ...", flush=True)  # Izpis zacetka.
             zacasna = pot_g6.with_suffix(".g6.tmp")  # Najprej zapisujemo v zacasno datoteko.
             try:  # Poskusimo izvesti generiranje in varno shraniti rezultat.
@@ -123,7 +124,7 @@ def main():
     elif DRUZINA == "girth_zbirka":  # Primer za prenesene zbirke velikega girtha.
         pot_csv_pred = MAPA / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"
     elif DRUZINA == "girth_geng":  # Primer za grafe, ki jih generira nauty-geng.
-        pot_csv_pred = MAPA / f"rezultati_girth{N}.csv"
+        pot_csv_pred = MAPA / "girth_geng" / f"rezultati_girth{N}.csv"
     else:  # Neveljavna izbira druzine grafov.
         raise ValueError(f"Neznana druzina: {DRUZINA}")
 
