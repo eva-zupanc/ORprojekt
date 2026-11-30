@@ -2,7 +2,7 @@
 from pathlib import Path
 import networkx as nx
 import rustworkx as rx
-from funkcija_c_ind_scip_fast import c_ind
+from funkcija_c_ind import c_ind
 from primerjava_solverjev import c_ind_highs, grafi
 
 
@@ -44,7 +44,7 @@ def main():
         b = preveri(pretvori(G), ref)
         print(f'{i}/{len(podatki)} {ime}: HiGHS={ref}, NetworkX={a}, rustworkx={b}, pravilno=True', flush=True)
     print(f'Preverjenih grafov: {len(podatki)}')
-    print('Vsi SCIP FAST testi so uspesno opravljeni!')
+    print('Vsi testi glavne funkcije c_ind so uspesno opravljeni!')
 
 
 if __name__ == '__main__':
