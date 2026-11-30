@@ -3,7 +3,7 @@ import random
 import math
 import time
 
-from funkcija_c_ind_networkx import c_ind
+from funkcija_c_ind_scip import c_ind
 
 
 # --- Pomozne funkcije za grafe ---

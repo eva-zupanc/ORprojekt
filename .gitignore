@@ -21,3 +21,5 @@ snarki/*.g6
 snarki/*.graph6
 planarni/*.g6
 planarni/*.graph6
+
+planarni/rezultati_planarni_2p26.csv
