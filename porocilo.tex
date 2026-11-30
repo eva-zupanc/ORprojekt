@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
 
 \geometry{left=2.35cm,right=2.35cm,top=2.15cm,bottom=2.15cm}
 \setlength{\parindent}{0pt}
@@ -108,6 +109,97 @@ Pri prvih štirih grafih smo dobili vrednost $\Delta(G)=1$, pri Franklinovem gra
 Franklinov graf tako predstavlja doslej najdeni primer z najmanjšo vrednostjo $\Delta(G)$ in nam daje zgornjo mejo 0 za najmanjšo možno vrednost te količine.
 Naš nadaljnji cilj je poiskati kubični graf, za katerega bi veljalo $\Delta(G)<0$, oziroma ugotoviti,
 ali takšen graf sploh obstaja. Zato smo raziskovanje nadaljevali na večjih in strukturno različnih družinah kubičnih grafov.
+
+\section{Optimizacija reševalnika ILP}
+\label{sec:optimizacija-ilp}
+
+Za izračun $c_{\mathrm{ind}}(G)$ smo prvotno uporabljali funkcijo
+\texttt{milp} iz knjižnice SciPy, ki uporablja reševalnik HiGHS.
+Ker pri simuliranem ohlajanju isti optimizacijski problem rešujemo večkrat
+na različnih grafih, smo želeli skrajšati čas posameznega izračuna.
+Preizkusili smo tudi reševalnik SCIP prek knjižnice PySCIPOpt.
+Ciljna funkcija in omejitve celoštevilskega modela so v obeh primerih enake.
+Pri obeh reševalnikih smo zahtevali optimalno rešitev.
+
+\subsection{Primerjava reševalnikov}
+
+S programom \texttt{primerjava\_solverjev.py} smo primerjali čas izračuna
+na istih grafih. Najprej smo uporabili 35 grafov, pridobljenih s simuliranim
+ohlajanjem, s 24 do 36 vozlišči. Nato smo dodali po dva naključna povezana
+kubična grafa s 40, 50 in 60 vozlišči. Izmerjeni čas vključuje pripravo
+modela, njegovo reševanje in pridobitev rešitve.
+
+\begin{table}[htbp]
+\centering
+\caption{Primerjava skupnih časov izračuna s HiGHS in SCIP}
+\label{tab:primerjava-solverjev}
+\begin{tabular}{rccc}
+\hline
+Št. grafov & HiGHS (s) & SCIP (s) & Faktor pohitritve \\
+\hline
+35 & 5,8766 & 4,4777 & 1,31 \\
+41 & 7,8255 & 6,0117 & 1,30 \\
+\hline
+\end{tabular}
+\end{table}
+
+Pri vseh 41 grafih sta reševalnika vrnila enako vrednost
+$c_{\mathrm{ind}}(G)$. V razširjenem preizkusu je bil skupni čas s SCIP
+približno 23\,\% krajši. To ne pomeni, da je SCIP hitrejši na vsakem
+posameznem grafu, temveč da se je bolje odrezal na našem vzorcu.
+
+\subsection{Primerjava nastavitev SCIP}
+
+V programu \texttt{optimizacija\_scip.py} smo na istem vzorcu 41 grafov
+preizkusili pet nastavitev SCIP. Za vsako kombinacijo grafa in nastavitve
+smo izvedli tri ponovitve v premešanem vrstnem redu nastavitev. Izračunali
+smo mediano časov za posamezen graf in nato sešteli mediane po grafih.
+Rezultati so zbrani v tabeli~\ref{tab:nastavitve-scip}.
+
+\begin{table}[htbp]
+\centering
+\caption{Primerjava nastavitev SCIP na 41 grafih}
+\label{tab:nastavitve-scip}
+\begin{tabular}{lrr}
+\hline
+Nastavitev & Vsota median (s) & Faktor pohitritve \\
+\hline
+Privzeta nastavitev & 5,8748 & 1,00 \\
+Hitrejša predobdelava & 5,6327 & 1,04 \\
+Hitre hevristike & 5,8737 & 1,00 \\
+Agresivne hevristike & 8,3022 & 0,71 \\
+Izklop rezov & 2,4221 & 2,43 \\
+\hline
+\end{tabular}
+\end{table}
+
+Najboljši rezultat smo dobili z nastavitvijo
+\texttt{separation\_off}, ki izklopi postopke generiranja rezov v
+reševalniku. Uporabili smo ukaz
+\texttt{model.setSeparating(SCIP\_PARAMSETTING.OFF)}.
+Rezi sicer lahko izboljšajo linearno relaksacijo problema, vendar
+njihovo iskanje zahteva dodaten računski čas. Pri obravnavanih grafih
+je bil čas brez teh postopkov manjši. Glede na privzeti SCIP smo
+vsoto median zmanjšali za približno 58,8\,\%, kar ustreza faktorju
+pohitritve 2,43. Vse optimalne vrednosti so se tudi pri tej nastavitvi
+ujemale z referenčnimi vrednostmi HiGHS.
+
+\IfFileExists{slike_rezultatov/05_nastavitve_scip.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{slike_rezultatov/05_nastavitve_scip.png}
+\caption{Vsote median časov po grafih pri različnih nastavitvah SCIP.}
+\label{fig:nastavitve-scip}
+\end{figure}}{}
+
+Optimizirano funkcijo \texttt{c\_ind} smo vključili v datoteko
+\texttt{funkcija\_c\_ind.py}. Pravilnost smo dodatno preverili na 46
+grafih: petih osnovnih grafih, 35 grafih iz simuliranega ohlajanja in
+šestih večjih naključnih grafih. Rezultati implementacij za NetworkX in
+rustworkx so se pri vseh testih ujemali z referenčnim izračunom HiGHS.
+Preverili smo tudi 2-regularnost vrnjenih induciranih podgrafov.
+Izbrana nastavitev je bila najhitrejša na našem testnem vzorcu, ne moremo
+pa zagotoviti, da bo enako razmerje časov veljalo za vse kubične grafe.
 
 \section{Računalniško raziskovanje posebnih družin grafov}
 
@@ -352,6 +444,135 @@ te domneve ne dokazuje, zaenkrat pa niti ne zanika.
 %Za primerljivost poskusov bomo shranjevali red grafa, njegovo družino, vrednosti $c_{\mathrm{ind}}(G)$ in $\Delta(G)$, izbrano množico
 %vozlišč $S$ ter po možnosti tudi čas računanja. Posebej pomembne grafe bomo shranili v kompaktni
 %obliki, na primer v zapisu \texttt{graph6}, kar bo omogočalo ponovno preverjanje in prikaz najdenih primerov.
+
+\section{Primerjava s parametrom $\gamma_{1,2}(G)$}
+\label{sec:gamma12}
+
+V okviru dodatne naloge smo izračunali tudi število $(1,2)$-dominacije
+$\gamma_{1,2}(G)$. Množica $D\subseteq V(G)$ je $(1,2)$-dominantna,
+če ima vsako vozlišče zunaj $D$ vsaj enega soseda v $D$, vsako
+vozlišče v $D$ pa vsaj dva soseda v $D$. Parameter je definiran kot
+\[
+\gamma_{1,2}(G)=\min\bigl\{|D|:D\subseteq V(G),\ D\text{ je }(1,2)\text{-dominantna}\bigr\}.
+\]
+V nasprotju z izračunom $c_{\mathrm{ind}}(G)$ velikost množice
+minimiziramo. Pri tem mora množica $D$ dominirati celoten graf,
+vozlišča v njej pa imajo lahko tudi tri sosede v $D$.
+
+\subsection{Celoštevilski linearni model}
+
+Za vsako vozlišče $v$ uvedemo binarno spremenljivko $x_v$, ki ima
+vrednost 1, če $v\in D$, sicer pa 0. Optimizacijski problem zapišemo kot
+\begin{align*}
+\text{minimiziraj}\quad &\sum_{v\in V(G)}x_v,\\
+\text{pri pogojih}\quad &\sum_{u\in N(v)}x_u-x_v\geq 1
+  &&\text{za vsak }v\in V(G),\\
+& x_v\in\{0,1\} &&\text{za vsak }v\in V(G).
+\end{align*}
+Če je $x_v=0$, omejitev zahteva vsaj enega izbranega soseda,
+če je $x_v=1$, pa vsaj dva. Zato so dopustne rešitve natanko
+$(1,2)$-dominantne množice, minimizacija pa zagotavlja najmanjšo
+velikost take množice.
+
+Model smo implementirali v datoteki \texttt{funkcija\_gamma.py} s
+funkcijo \texttt{gamma\_12(G)}, ki vrne vrednost parametra in eno
+optimalno množico $D$. Funkcija uporablja SciPy in podpira tako
+NetworkX kot rustworkx. Pravilnost smo preverili na osnovnih grafih.
+
+\begin{table}[htbp]
+\centering
+\caption{Primerjava parametrov na osnovnih kubičnih grafih}
+\label{tab:gamma-osnovni}
+\begin{tabular}{lrrr}
+\hline
+Graf & $n$ & $c_{\mathrm{ind}}(G)$ & $\gamma_{1,2}(G)$ \\
+\hline
+$K_4$ & 4 & 3 & 3 \\
+$K_{3,3}$ & 6 & 4 & 4 \\
+Prizma & 6 & 4 & 3 \\
+Petersenov graf & 10 & 6 & 5 \\
+Franklinov graf & 12 & 6 & 6 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Rezultati za grafe iz simuliranega ohlajanja}
+
+S programom \texttt{primerjava\_gamma.py} smo izračunali
+$\gamma_{1,2}(G)$ za prvih 35 grafov iz simuliranega ohlajanja.
+Za vsak red grafa smo izvedli pet poskusov ohlajanja. V tabeli
+\ref{tab:gamma-ohlajanje} so prikazani samo grafi, ki pri posameznem
+redu dosegajo najmanjšo do tedaj najdeno vrednost $\Delta(G)$.
+Če je takih grafov več, navedemo vse različne vrednosti parametra gama.
+
+\begin{table}[htbp]
+\centering
+\caption{Primerjava parametrov pri grafih z najmanjšo najdeno delto}
+\label{tab:gamma-ohlajanje}
+\begin{tabular}{rrrrc}
+\hline
+$n$ & $\Delta(G)$ & $c_{\mathrm{ind}}(G)$ & Št. grafov & $\gamma_{1,2}(G)$ \\
+\hline
+24 & 2 & 14 & 4 & $12,13,14$ \\
+26 & 2 & 15 & 3 & $14,15$ \\
+28 & 2 & 16 & 1 & $16$ \\
+30 & 2 & 17 & 1 & $16$ \\
+32 & 3 & 19 & 2 & $18$ \\
+34 & 3 & 20 & 1 & $18$ \\
+36 & 4 & 22 & 1 & $19$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Med vsemi 35 pregledanimi grafi (ne le tistimi iz tabele) je v 32
+primerih veljalo $\gamma_{1,2}(G)<c_{\mathrm{ind}}(G)$, v treh
+primerih sta bili vrednosti enaki, primera z
+$\gamma_{1,2}(G)>c_{\mathrm{ind}}(G)$ pa nismo našli.
+Pri grafih z 24 vozlišči in enako vrednostjo $c_{\mathrm{ind}}(G)=14$
+smo dobili različne vrednosti gama, kar kaže, da parametra nista
+enolično povezana že na tem vzorcu grafov istega reda.
+
+\IfFileExists{slike_rezultatov/01_primerjava_gamma.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{slike_rezultatov/01_primerjava_gamma.png}
+\caption{Vrednosti obeh parametrov za grafe iz simuliranega ohlajanja.
+Črtkana črta predstavlja $n/2$.}
+\label{fig:gamma-primerjava}
+\end{figure}}{}
+
+\IfFileExists{slike_rezultatov/03_primer_podgrafov.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{slike_rezultatov/03_primer_podgrafov.png}
+\caption{Največji inducirani 2-regularni podgraf (levo) in najmanjša
+$(1,2)$-dominantna množica (desno) na istem kubičnem grafu.}
+\label{fig:gamma-podgrafi}
+\end{figure}}{}
+
+\subsection{Povezava z domnevo}
+
+Za kubični graf velja $\gamma_{1,2}(G)\geq n/2$. Če je $D$
+$(1,2)$-dominantna množica, ima namreč vsako vozlišče v $D$ največ
+enega soseda zunaj nje, vsako zunanje vozlišče pa vsaj enega soseda
+v njej. S štetjem povezav med $D$ in njenim komplementom dobimo
+\[
+ n-|D|\leq |E(D,V(G)\setminus D)|\leq |D|.
+\]
+Zato $|D|\geq n/2$. Kadar velja tudi
+$\gamma_{1,2}(G)\leq c_{\mathrm{ind}}(G)$, sledi
+$c_{\mathrm{ind}}(G)\geq n/2$ za obravnavani graf.
+Vendar te primerjave ne moremo posplošiti na vse kubične grafe.
+Erveš in Tepeh sta v članku \emph{Induced cycles vertex number and
+(1,2)-domination in cubic graphs} (2026) opisala družino trilobitov,
+pri katerih je gama večja od $c_{\mathrm{ind}}$.
+V predobjavi M. Knorja, J. Sedlar in R. Škrekovskega
+\emph{Counterexamples to two conjectures on (1,2)-domination in cubic graphs}
+(2026, \href{https://arxiv.org/abs/2608.17851}{arXiv:2608.17851}) so
+opisani tudi taki grafi, ki niso trilobiti. To ne ovrže domneve
+$c_{\mathrm{ind}}(G)\geq n/2$, temveč omejuje možnost njenega dokazovanja
+prek splošne primerjave s parametrom gama. Naši rezultati so zato
+računalniške ugotovitve za pregledani vzorec, ne splošen dokaz domneve.
 
 \section{Sklepi in zaključno poročilo}
 

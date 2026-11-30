@@ -1,41 +1,42 @@
-# Knjiznice: pip install networkx scipy numpy
-
-import networkx as nx
-import numpy as np
-from scipy.optimize import milp, Bounds, LinearConstraint
-from scipy.sparse import csr_matrix, identity, vstack
+# Knjiznica: python -m pip install pyscipopt
+from pyscipopt import Model, quicksum, SCIP_PARAMSETTING
 
 
 def c_ind(G):
+    """Vrne (|S|, S) za najvecji inducirani 2-regularni podgraf.
+
+    Generiranje rezov (separation) je izklopljeno.
+    Zahtevamo dokazano optimalno resitev, brez casovne omejitve.
+
+    Deluje z enostavnimi kubicnimi grafi NetworkX in rustworkx.
+    Pri rustworkx so elementi S indeksi vozlisc, ne njihove vrednosti.
     """
-    Vrne (|S|, S), kjer je S najvecja podmnozica vozlisc z omejitvami:
-      - vsako vozlisce v S ima vsaj 2 soseda v S   (deg_S(v) >= 2 x_v)
-      - deg_S(v) + x_v <= 3 za vsako vozlisce v    (torej kubicni graf: induciran podgraf)
-    Matriko zgradimo vektorsko (brez lil_matrix), kar je pri majhnih grafih
-    bistveno hitrejse.
-    """
-    vertices = list(G.nodes())
-    n = len(vertices)
+    if hasattr(G, 'node_indices'):
+        vertices = list(G.node_indices())
+    else:
+        vertices = list(G.nodes())
 
-    Adj = csr_matrix(
-        nx.to_scipy_sparse_array(G, nodelist=vertices, dtype=np.int8),
-        dtype=float,
-    )
-    I = identity(n, format="csr")
-    A = vstack([Adj - 2 * I, Adj + I], format="csr")
+    if not vertices:
+        return 0, set()
 
-    lower = np.concatenate([np.zeros(n), np.full(n, -np.inf)])
-    upper = np.concatenate([np.full(n, np.inf), np.full(n, 3.0)])
+    model = Model('c_ind')
+    model.hideOutput()
+    model.setSeparating(SCIP_PARAMSETTING.OFF)
+    model.setRealParam('limits/gap', 0.0)
+    model.setRealParam('limits/absgap', 0.0)
 
-    result = milp(
-        c=-np.ones(n),
-        integrality=np.ones(n),
-        bounds=Bounds(0, 1),
-        constraints=LinearConstraint(A, lower, upper),
-    )
+    x = {v: model.addVar(vtype='B') for v in vertices}
 
-    if not result.success:
-        raise RuntimeError(result.message)
+    for v in vertices:
+        vsota = quicksum(x[u] for u in G.neighbors(v))
+        model.addCons(vsota >= 2 * x[v])
+        model.addCons(vsota + x[v] <= 3)
 
-    S = {v for v, x in zip(vertices, result.x) if x > 0.5}
+    model.setObjective(quicksum(x.values()), 'maximize')
+    model.optimize()
+
+    if model.getStatus() != 'optimal':
+        raise RuntimeError(f'SCIP: {model.getStatus()}')
+
+    S = {v for v in vertices if model.getVal(x[v]) > 0.5}
     return len(S), S
