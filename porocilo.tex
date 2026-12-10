@@ -219,8 +219,11 @@ Zabeležili smo primere z najmanjšimi vrednostmi $\Delta(G)$ in rezultate prime
 
 \subsection{Snarki}
 
-S kodo v datoteki \verb|snarki.py| smo pregledali snarke različnih redov. Pri grafih s 26 vozlišči smo posebej obravnavali
-primere z obsegom najkrajšega cikla vsaj 4 in vsaj 5.
+S kodo v datoteki \verb|posebni_grafi.py| smo pregledali snarke različnih
+redov, od 18 do 32 vozlišč. Snarka z 10 vozlišči nismo ponovno
+pregledovali, saj gre za klasični Petersenov graf, ki smo ga obravnavali
+pri posplošenih Petersenovih grafih. Pri grafih s 26 vozlišči smo posebej
+obravnavali primere z obsegom najkrajšega cikla vsaj 4 in vsaj 5.
 
 Rezultati so predstavljeni v tabeli~\ref{tab:snarki}.
 
@@ -233,6 +236,10 @@ Rezultati so predstavljeni v tabeli~\ref{tab:snarki}.
 $|V(G)|$ & Število grafov &
 Najmanjša $\Delta$ & Število primerov\\
 \hline
+18 & 2 & 2 & 1\\
+20 & 6 & 3 & 1\\
+22 & 31 & 3 & 7\\
+24 & 155 & 3 & 2\\
 26 ($g\geq 5$) & 280 & 3 & 2\\
 26 ($g\geq 4$) & 1297 & 3 & 2\\
 28 & 2900 & 4 & 259\\
@@ -242,29 +249,40 @@ Najmanjša $\Delta$ & Število primerov\\
 \end{tabular}
 \end{table}
 
-% Kateri skupini obstajata? Ali se
-Pri snarkih s 26 vozlišči smo v obeh skupinah našli najmanjšo vrednost $\Delta(G)=3$.
-Pri obsegu najkrajšega cikla vsaj 5 sta jo dosegla grafa s številkama 92 in 130, pri pogoju vsaj 4
-pa grafa s številkama 271 in 422.
-% Ali so te številke grafov relevantne? Ali bi jih raje narisali?
+Pri snarkih z 18 vozlišči smo našli najmanjšo vrednost $\Delta(G)=2$,
+ki jo je dosegel graf s številko 2, za katerega velja
+$c_{\mathrm{ind}}(G)=11$.
 
-Pri 28 vozliščih je bila najmanjša najdena vrednost $\Delta(G)=4$, ki jo je doseglo 259 grafov.
+Pri grafih z 20, 22, 24 in 26 vozlišči je bila najmanjša najdena
+vrednost $\Delta(G)=3$, pri grafih z 28 in 32 vozlišči pa
+$\Delta(G)=4$.
 
-Posebej zanimiv rezultat smo dobili pri 30 vozliščih, kjer je med 28399 pregledanimi
-grafi vrednost $\Delta(G)=3$ dosegel samo graf s številko 22659, za katerega velja $c_{\mathrm{ind}}(G)=18$.
+Posebej zanimiv rezultat smo dobili pri 30 vozliščih, kjer je med
+28399 pregledanimi grafi vrednost $\Delta(G)=3$ dosegel samo graf
+s številko 22659, za katerega velja $c_{\mathrm{ind}}(G)=18$.
 
-Pri 32 vozliščih smo pregledali 293059 grafov, najmanjša najdena vrednost pa je bila ponovno $\Delta(G)=4$.
+Med snarki, pregledanimi v tem delu, smo torej našli najmanjšo
+vrednost $\Delta(G)=2$. Če upoštevamo še klasični Petersenov graf,
+je najmanjša vrednost enaka 1.
 
-Med pregledanimi snarki smo torej našli najmanjšo vrednost $\Delta(G)=3$.
-Rezultati kažejo, da se najmanjša vrednost z večanjem števila vozlišč ne povečuje nujno strogo monotono.
+Rezultati kažejo, da se najmanjša vrednost $\Delta(G)$ z večanjem
+števila vozlišč ne povečuje monotono.
+Povečuje pa se izredno počasi in se od 18 do 32 vozlišč poveča le za 2.
+
 
 \subsection{Kubični grafi z velikim obsegom najkrajšega cikla}
 
-Posebej smo obravnavali tudi kubične grafe, ki vsebujejo daljše najkrajše cikle.
-Zanimalo nas je, ali lahko tudi pri takšnih grafih najdemo majhne vrednosti $\Delta(G)$.
+Posebej smo obravnavali tudi kubične grafe, ki vsebujejo daljše
+najkrajše cikle. Zanimalo nas je, ali lahko tudi pri takšnih grafih
+najdemo majhne vrednosti $\Delta(G)$.
 
-Najprej smo pregledali grafe z obsegom najkrajšega cikla vsaj 5 in manjšim
-številom vozlišč. Generirali in pregledali smo jih s pomočjo datoteke \verb|velik_girth.py|.
+Najprej smo pregledali povezane kubične grafe z obsegom najkrajšega
+cikla vsaj 5 in številom vozlišč od 12 do 24. Generirali smo jih
+s programom geng in pregledali s pomočjo datoteke
+\verb|posebni_grafi.py|. Grafa z 10 vozlišči nismo ponovno
+pregledovali, saj gre za klasični Petersenov graf, ki smo ga
+obravnavali pri posplošenih Petersenovih grafih.
+
 Rezultate prikazuje tabela~\ref{tab:girth5}.
 
 \begin{table}[htbp]
@@ -277,6 +295,8 @@ cikla vsaj 5}
 $|V(G)|$ & Število grafov &
 Najmanjša $\Delta$ & Število primerov\\
 \hline
+12 & 2 & 2 & 1\\
+14 & 9 & 1 & 3\\
 16 & 49 & 2 & 15\\
 18 & 455 & 1 & 1\\
 20 & 5783 & 2 & 62\\
@@ -286,14 +306,21 @@ Najmanjša $\Delta$ & Število primerov\\
 \end{tabular}
 \end{table}
 
-Pri grafih z 18 in 22 vozlišči smo našli po en graf z vrednostjo $\Delta(G)=1$.
-Pri 16, 20 in 24 vozliščih je bila najmanjša najdena vrednost enaka 2.
+Pri grafih s 14 vozlišči smo našli tri grafe z vrednostjo
+$\Delta(G)=1$, pri grafih z 18 in 22 vozlišči pa po enega.
+Pri 12, 16, 20 in 24 vozliščih je bila najmanjša najdena
+vrednost enaka 2.
 
-Pri 24 vozliščih smo pregledali kar 1620479 grafov. Med njimi je 20 grafov doseglo najmanjšo vrednost $\Delta(G)=2$.
+Zanimivo je, da se pri pregledanih redih od 12 do 24 najmanjša
+vrednost $\Delta(G)$ izmenjuje med 1 in 2.
 
-Zaradi velikega števila grafov smo v nadaljevanju obravnavali tudi družine
-z večjim obsegom najkrajšega cikla, s čimer smo omejili število kandidatov.
-Datoteka za pregledovanje se imenuje \verb|velik_girth_6+.py|
+Pri 24 vozliščih smo pregledali kar 1620479 grafov.
+Med njimi je 20 grafov doseglo najmanjšo vrednost $\Delta(G)=2$.
+
+Zaradi velikega števila grafov smo v nadaljevanju obravnavali tudi
+družine z večjim obsegom najkrajšega cikla, s čimer smo omejili
+število kandidatov. Pri tem smo uporabili javno dostopne zbirke
+grafov, ki smo jih pregledali s pomočjo iste programske datoteke.
 
 Rezultati teh pregledov so prikazani v tabeli~\ref{tab:girthvecji}.
 
@@ -312,79 +339,213 @@ Najm. $\Delta$ & Št. primerov\\
 30 & 7 & 546 & 5 & 12\\
 32 & 7 & 30368 & 5 & 4\\
 42 & 8 & 4337 & 6 & 1\\
+44 & 8 & 266362 & 6 & 2\\
 \hline
 \end{tabular}
 \end{table}
 
-Pri grafih s 26 vozlišči in obsegom najkrajšega cikla vsaj 6 je bila najmanjša vrednost $\Delta(G)=3$.
+Pri grafih z obsegom najkrajšega cikla vsaj 6 je bila pri
+24 vozliščih najmanjša vrednost $\Delta(G)=2$, pri 26
+vozliščih pa $\Delta(G)=3$.
 
-Pri grafih z obsegom najkrajšega cikla vsaj 7 smo tako pri 30 kot pri 32
-vozliščih dobili najmanjšo vrednost $\Delta(G)=5$.
+Pri grafih z obsegom najkrajšega cikla vsaj 7 smo tako pri
+30 kot pri 32 vozliščih dobili najmanjšo vrednost
+$\Delta(G)=5$.
 
-Pri 42 vozliščih in obsegu najkrajšega cikla vsaj 8 smo pregledali 4337 grafov.
-Samo eden izmed njih je dosegel najmanjšo vrednost $\Delta(G)=6$.
+Pri 42 vozliščih in obsegu najkrajšega cikla vsaj 8 smo
+pregledali 4337 grafov. Samo eden izmed njih je dosegel
+najmanjšo vrednost $\Delta(G)=6$. Enako najmanjšo vrednost
+sta dosegla tudi dva izmed 266362 pregledanih grafov s
+44 vozlišči.
 
-Dobljeni rezultati nakazujejo, da je pri pregledanih družinah z večjim obsegom
-najkrajšega cikla najmanjša najdena vrednost $\Delta(G)$ praviloma večja.
-Pri tem je treba upoštevati, da smo primerjali tudi grafe različnih redov,
-zato iz rezultatov ne moremo sklepati o neposredni vzročni povezavi.
+Med vsemi pregledanimi grafi v tem delu smo torej našli
+najmanjšo vrednost $\Delta(G)=1$, ki jo je doseglo pet grafov.
+
+Dobljeni rezultati nakazujejo, da je pri pregledanih družinah
+z večjim obsegom najkrajšega cikla najmanjša najdena vrednost
+$\Delta(G)$ praviloma večja. Pri tem je treba upoštevati,
+da smo primerjali tudi grafe različnih redov, zato iz
+rezultatov ne moremo sklepati o neposredni vzročni povezavi.
+
 
 \subsection{Posplošeni Petersenovi grafi}
 
-Preizkusili smo tudi posplošene Petersenove grafe $P(n,k)$, ki imajo $2n$ vozlišč.
-Datoteko najdete pod imenom \verb|petersenovi_grafi.py|.
+Preizkusili smo tudi posplošene Petersenove grafe $P(n,k)$,
+ki imajo $2n$ vozlišč. Generirali in pregledali smo jih
+s pomočjo datoteke \verb|posebni_grafi.py|.
 
-Pregledali smo različne vrednosti parametrov $n$ in $k$, pri čemer smo
-pri danem $n$ upoštevali izbrane vrednosti $k$ do približno polovice $n$.
-
-V prvem pregledu, za $n$ od 12 do 30, smo najmanjšo vrednost $\Delta(G)=3$ našli pri grafih
+Pregledali smo vse kombinacije parametrov $n$ in $k$, za
+katere velja
 \[
-P(13,2),\quad P(13,3),\quad
-P(13,4),\quad P(13,6).
+3\leq n\leq 40,\qquad 1\leq k<\frac{n}{2}.
+\]
+S tem smo zajeli grafe s 6 do 80 vozlišči.
+
+Rezultati so predstavljeni v tabeli~\ref{tab:petersenovi}.
+
+\begin{table}[htbp]
+\centering
+\caption{Rezultati preiskovanja posplošenih Petersenovih grafov}
+\label{tab:petersenovi}
+\begin{tabular}{ccccc}
+\hline
+$n$ & $|V(G)|$ & Št. grafov &
+Najm. $\Delta$ & Št. primerov\\
+\hline
+3--10 & 6--20 & 20 & 1 & 2\\
+10--20 & 20--40 & 74 & 2 & 2\\
+20--30 & 40--60 & 129 & 6 & 4\\
+30--40 & 60--80 & 184 & 9 & 2\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri grafih za $n$ od 3 do 10 smo najmanjšo vrednost
+$\Delta(G)=1$ našli pri grafih
+\[
+P(3,1)\quad\text{in}\quad P(5,2).
 \]
 
-Pri vseh štirih grafih smo dobili $c_{\mathrm{ind}}(G)=16,
-\qquad \Delta(G)=3.$
+Prvi je graf trikotne prizme s 6 vozlišči, za katerega
+velja $c_{\mathrm{ind}}(G)=4$, drugi pa klasični Petersenov
+graf z 10 vozlišči, za katerega velja $c_{\mathrm{ind}}(G)=6$.
 
-V nadaljevanju smo pregledali še grafe za $n$ od 31 do 34, torej grafe z največ 68 vozlišči.
+V območju od 10 do 20 sta najmanjšo vrednost
+$\Delta(G)=2$ dosegla grafa
+\[
+P(10,2)\quad\text{in}\quad P(10,3),
+\]
+pri katerih velja $c_{\mathrm{ind}}(G)=12$.
 
-Najmanjšo vrednost v tem območju sta dosegla grafa
+V območju od 20 do 30 smo najmanjšo vrednost
+$\Delta(G)=6$ našli pri grafih
+\[
+P(20,2),\quad P(22,2),\quad
+P(22,5),\quad P(22,9).
+\]
+
+V zadnjem območju, za $n$ od 30 do 40, sta najmanjšo
+vrednost dosegla grafa
 \[
 P(31,2)\quad\text{in}\quad P(31,15),
 \]
-pri katerih velja $c_{\mathrm{ind}}(G)=40,
-\qquad \Delta(G)=9.$
+pri katerih velja $c_{\mathrm{ind}}(G)=40$,
+\qquad $\Delta(G)=9$.
 
-Ker so bile najmanjše najdene vrednosti pri večjih pregledanih parametrih
-precej višje kot pri manjših grafih, smo nadaljnje preiskovanje te družine opustili. Pri tem ne trdimo, da vrednost $\Delta(G)$ za vse posplošene
-Petersenove grafe monotono narašča, temveč zgolj, da v pregledanem območju
-večji grafi niso dali boljšega rezultata.
+Med pregledanimi posplošenimi Petersenovimi grafi smo
+torej našli najmanjšo vrednost $\Delta(G)=1$, ki sta jo
+dosegla dva grafa.
+
+Ker so bile najmanjše najdene vrednosti pri večjih
+pregledanih parametrih precej višje kot pri manjših
+grafih, smo nadaljnje preiskovanje te družine opustili.
+Pri tem ne trdimo, da vrednost $\Delta(G)$ za vse
+posplošene Petersenove grafe monotono narašča, temveč
+zgolj, da v pregledanem območju večji grafi niso dali
+boljšega rezultata.
 
 \subsection{Ravninski kubični grafi}
 
-Nazadnje smo obravnavali še ravninske kubične grafe v datoteki \verb|planarni_grafi.py|.
+Nazadnje smo obravnavali še ravninske kubične grafe, pri katerih
+smo posebej pregledali 3-povezane in 2-povezane grafe.
+Za generiranje grafov smo uporabili program plantri, pregledali
+pa smo jih s pomočjo datoteke \verb|posebni_grafi.py|.
 
-Pri grafih z 18 vozlišči smo pregledali 1249 grafov. Najmanjšo vrednost
-$\Delta(G)=2$ sta dosegla grafa s številkama 166 in 215. Za oba je veljalo
-$c_{\mathrm{ind}}(G)=11$.
+Najprej smo pregledali 3-povezane ravninske kubične grafe
+s številom vozlišč od 4 do 26. Rezultati so predstavljeni
+v tabeli~\ref{tab:planarni3}.
 
-Pri grafih z 20 vozlišči smo pregledali 7595 grafov. Najmanjšo vrednost
-$\Delta(G)=2$ so dosegli štirje grafi, in sicer grafi s številkami
-4150, 4198, 7272 in 7279. Zanje je veljalo $c_{\mathrm{ind}}(G)=12$.
+\begin{table}[htbp]
+\centering
+\caption{Rezultati preiskovanja 3-povezanih ravninskih
+kubičnih grafov}
+\label{tab:planarni3}
+\begin{tabular}{cccc}
+\hline
+$|V(G)|$ & Število grafov &
+Najmanjša $\Delta$ & Število primerov\\
+\hline
+4 & 1 & 1 & 1\\
+6 & 1 & 1 & 1\\
+8 & 2 & 2 & 2\\
+10 & 5 & 2 & 5\\
+12 & 14 & 2 & 7\\
+14 & 50 & 2 & 11\\
+16 & 233 & 2 & 12\\
+18 & 1249 & 2 & 2\\
+20 & 7595 & 2 & 4\\
+22 & 49566 & 3 & 457\\
+24 & 339722 & 3 & 227\\
+26 & 2406841 & 3 & 93\\
+\hline
+\end{tabular}
+\end{table}
 
-Pregled smo nadaljevali še za grafe z \underline{\hspace{1cm}} vozlišči.
-Pregledali smo \underline{\hspace{1.5cm}} grafov, najmanjša najdena vrednost
-pa je bila $\Delta(G)=\underline{\hspace{0.8cm}}$.
+Najmanjšo vrednost $\Delta(G)=1$ sta dosegla polni graf
+$K_4$ s 4 vozlišči in graf trikotne prizme s 6 vozlišči.
+Za prvega velja $c_{\mathrm{ind}}(G)=3$, za drugega pa
+$c_{\mathrm{ind}}(G)=4$.
 
-To vrednost je doseglo \underline{\hspace{1cm}} grafov.
+Pri grafih z 8 do 20 vozlišči je bila najmanjša najdena
+vrednost $\Delta(G)=2$, pri grafih z 22, 24 in 26 vozlišči
+pa $\Delta(G)=3$.
 
-Na podlagi pregledanih ravninskih kubičnih grafov smo ugotovili, da \underline{\hspace{5cm}}.
+Pri 26 vozliščih smo pregledali kar 2406841 grafov.
+Med njimi je 93 grafov doseglo najmanjšo vrednost
+$\Delta(G)=3$.
 
+V nadaljevanju smo pregledali še 2-povezane ravninske
+kubične grafe z 18 do 26 vozlišči. Zanimalo nas je,
+ali lahko z manj strogo zahtevo glede povezanosti
+najdemo manjše vrednosti $\Delta(G)$.
+
+Rezultati so predstavljeni v tabeli~\ref{tab:planarni2}.
+
+\begin{table}[htbp]
+\centering
+\caption{Rezultati preiskovanja 2-povezanih ravninskih
+kubičnih grafov}
+\label{tab:planarni2}
+\begin{tabular}{cccc}
+\hline
+$|V(G)|$ & Število grafov &
+Najmanjša $\Delta$ & Število primerov\\
+\hline
+18 & 3111 & 1 & 3\\
+20 & 22037 & 2 & 52\\
+22 & 163602 & 2 & 113\\
+24 & 1266911 & 2 & 163\\
+26 & 10066882 & 2 & 275\\
+\hline
+\end{tabular}
+\end{table}
+
+Pri grafih z 18 vozlišči smo našli tri grafe z vrednostjo
+$\Delta(G)=1$, in sicer grafe s številkami 512, 830 in 2174.
+Za vse tri velja $c_{\mathrm{ind}}(G)=10$.
+
+Pri vseh preostalih pregledanih redih je bila najmanjša
+najdena vrednost $\Delta(G)=2$.
+
+Najobsežnejši pregled smo izvedli pri 26 vozliščih,
+kjer smo pregledali 10066882 grafov. Med njimi je
+275 grafov doseglo najmanjšo vrednost $\Delta(G)=2$.
+
+Pri primerjavi obeh skupin smo ugotovili, da so bile
+najmanjše najdene vrednosti $\Delta(G)$ pri 2-povezanih
+ravninskih kubičnih grafih manjše ali enake kot pri
+3-povezanih grafih istega reda.
+
+Med vsemi pregledanimi ravninskimi kubičnimi grafi smo
+torej našli najmanjšo vrednost $\Delta(G)=1$, ki jo je
+doseglo pet grafov. Grafov z vrednostjo $\Delta(G)=0$
+ali negativno vrednostjo $\Delta(G)$ nismo našli.
 
 \subsection{Primerjava rezultatov}
 
-V tabeli~\ref{tab:primerjava} so zbrane najmanjše najdene vrednosti $\Delta(G)$ za posamezne
-družine kubičnih grafov.
+V tabeli~\ref{tab:primerjava} so zbrane najmanjše najdene
+vrednosti $\Delta(G)$ za posamezne obravnavane družine
+kubičnih grafov.
 
 \begin{table}[htbp]
 \centering
@@ -396,37 +557,88 @@ po družinah grafov}
 Družina grafov & Najm. $\Delta$ & $|V(G)|$\\
 \hline
 Osnovni primeri & 0 & 12\\
-Snarki & 3 & 26, 30\\
-Girth vsaj 5 & 1 & 18, 22\\
+Snarki (brez Petersenovega grafa) & 2 & 18\\
+Girth vsaj 5 & 1 & 14, 18, 22\\
 Girth vsaj 6 & 2 & 24\\
 Girth vsaj 7 & 5 & 30, 32\\
-Girth vsaj 8 & 6 & 42\\
-Posplošeni Petersenovi grafi & 3 & 26\\
-Ravninski kubični grafi & 2 & 18, 20\\
+Girth vsaj 8 & 6 & 42, 44\\
+Posplošeni Petersenovi grafi & 1 & 6, 10\\
+3-povezani ravninski kubični grafi & 1 & 4, 6\\
+2-povezani ravninski kubični grafi & 1 & 18\\
 \hline
 \end{tabular}
 \end{table}
 
-Med vsemi pregledanimi grafi smo najmanjšo vrednost $\Delta(G)=0$ dobili pri Franklinovem grafu.
-Pri obravnavanih družinah negativnih vrednosti $\Delta(G)$ nismo našli.
+Med vsemi do sedaj obravnavanimi grafi smo najmanjšo
+vrednost $\Delta(G)=0$ dobili pri Franklinovem grafu.
+Pri dodatnem preiskovanju posebnih družin kubičnih grafov
+je bila najmanjša najdena vrednost $\Delta(G)=1$.
+
+To vrednost smo našli pri polnem grafu $K_4$, grafu
+trikotne prizme, klasičnem Petersenovem grafu ter nekaterih
+2-povezanih ravninskih kubičnih grafih in grafih z obsegom
+najkrajšega cikla vsaj 5.
+
+Pri primerjavi rezultatov moramo upoštevati, da se
+posamezne družine grafov med seboj prekrivajo, zato
+se lahko isti graf pojavi v več pregledih.
 
 \subsection{Sklepne ugotovitve pregleda posebnih družin grafov}
 
-Z računalniškim preiskovanjem posebnih družin kubičnih grafov nismo našli primera,
-za katerega bi veljalo $\Delta(G)<0$. Rezultati nakazujejo, da bi lahko za vse
-kubične grafe veljalo $\Delta(G)\geq 0$, vendar računalniško preiskovanje
-te domneve ne dokazuje, zaenkrat pa niti ne zanika.
+Z računalniškim preiskovanjem posebnih družin kubičnih
+grafov nismo našli primera, za katerega bi veljalo
+$\Delta(G)<0$, prav tako pa v teh dodatnih pregledih
+nismo našli nobenega grafa z vrednostjo $\Delta(G)=0$.
 
-\section{Simulirano ohlajanje}
-%\section{Iskanje zahtevnejših primerov}
-%
-Za grafe večjega reda ($24\leq n\leq 66$), smo uporabili tudi hevristično iskanje s \emph{simuliranim ohlajanjem}
-(angl. \emph{simulated annealing}). Postopek je v datoteki \verb|simulirano_ohlajanje.py|: začeli smo s povezanim enostavnim kubičnim grafom, zgeneriranim s knjižnico NetworkX, nato pa smo s preklopi
-povezav ustvarjali nove kubične grafe. Pri tem smo pazili, da graf ostane enostaven, povezan in 3-regularen.
+Pri nekaterih družinah, predvsem pri posplošenih
+Petersenovih grafih in 3-povezanih ravninskih kubičnih
+grafih, smo opazili, da so bile najmanjše najdene
+vrednosti $\Delta(G)$ pri večjih grafih višje kot pri
+manjših. Vendar takšnega vzorca ne moremo posplošiti
+na vse kubične grafe, saj se pri nekaterih družinah
+najmanjša vrednost $\Delta(G)$ z večanjem števila
+vozlišč ne povečuje monotono.
 
-Cilj iskanja je bil zmanjševanje vrednosti $\Delta(G)$. Ker je množica možnih vrednosti $\Delta(G)$ pri fiksnem $n$ majhna, smo dodali še pomožni kriterij, in sicer smo v skladu z navodili izbrali število kratkih induciranih ciklov, da
-iskanje lažje razlikuje med podobno dobrimi kandidati. Grafi z majhnim številom kratkih ciklov so namreč boljši kandidati za majhno $\Delta(G)$, saj so cikli daljši in je v njih težje najti velik 2-regularen graf.
+Dobljeni rezultati podpirajo domnevo, da za vse
+kubične grafe velja
+\[
+c_{\mathrm{ind}}(G)\geq\frac{|V(G)|}{2},
+\]
+oziroma $\Delta(G)\geq 0$. Računalniško preiskovanje
+te domneve sicer ne dokazuje, vendar med pregledanimi
+grafi nismo našli protiprimera.
 
+\subsection{Domneve na podlagi dobljenih rezultatov}
+
+Na podlagi računalniškega preiskovanja smo oblikovali še
+tri močnejše domneve za posamezne družine kubičnih grafov:
+
+\begin{itemize}
+    \item Za pregledane povezane kubične grafe z obsegom najkrajšega
+    cikla vsaj 5 velja
+    \[
+    \Delta(G)\geq
+    \begin{cases}
+        2, & |V(G)|\equiv 0\pmod{4},\\
+        1, & |V(G)|\equiv 2\pmod{4}.
+    \end{cases}
+    \]
+    Za to domnevo smo pregledali grafe od 6 do 80 vozlišč,
+    tako da je vzorec kar velik.
+
+    \item Za pregledane posplošene Petersenove grafe razen
+    $P(3,1)$ in $P(5,2)$ velja $\Delta(G)\geq 2$.
+
+    \item Za pregledane 3-povezane ravninske kubične grafe
+    z vsaj 8 vozlišči velja $\Delta(G)\geq 2$.
+    
+    Za zadnji dve domnevi testi niso bili tako obsežni
+    zaradi zamudnosti, ampak bi bili lahko vsaj blizu resnici.
+\end{itemize}
+
+Vse tri domneve so skladne z dobljenimi računalniškimi
+rezultati, vendar jih ti ne dokazujejo. Predstavljajo
+izhodišče za nadaljnje raziskovanje.
 
 % Za vsak obravnavani red grafa bomo poskusili poiskati
 %najmanjšo doseženo vrednost $\Delta(G)$, shranili ustrezne grafe in jih primerjali s trilobiti ter Franklinovim grafom.
