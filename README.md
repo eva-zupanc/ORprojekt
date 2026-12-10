@@ -28,24 +28,25 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `funkcija_c_ind.py` | Glavna implementacija c_ind s SCIP in izklopljenim generiranjem rezov; podpira NetworkX in rustworkx. |
 | `funkcija_c_ind_networkx.py` | Referenčna implementacija s SciPy/HiGHS. |
 | `funkcija_gamma.py` | Natančen izračun γ₁,₂(G) in optimalne množice. |
-| `osnovni_grafi.py` | Preizkus na petih znanih kubičnih grafih. |
-| `analize/posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
 | `simulirano_ohlajanje.py` | Algoritem simuliranega ohlajanja. |
-| `Testne datoteke/poskus_simulirano_ohlajanje.py` | Zagon serije poskusov ohlajanja. |
+| `osnovni_grafi.py` | Preizkus na petih znanih kubičnih grafih. |
+| `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
+| `analize/posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
 | `analize/primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
-| `Testne datoteke/primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
-| `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
+| `analize/trilobiti.py` | Analiza družine trilobitov. |
+| `analize/novi_grafi.py` | Analiza nove družine grafov H(k). |
+| `analize/vecji_grafi.py` | Analiza večjih kubičnih grafov. |
 | `analize/izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
+| `Testne datoteke/poskus_simulirano_ohlajanje.py` | Zagon serije poskusov ohlajanja. |
+| `Testne datoteke/primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
+| `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
 | `posebni_grafi/` | Podatki in rezultati za snarke, planarne, Petersenove grafe in grafe z velikim girthom. |
+| `rezultati/` | Rezultati simuliranega ohlajanja, analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
 | `rezultati/povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
 | `rezultati/posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo/porocilo.tex`, `porocilo/porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
-| `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
-| `analize/trilobiti.py` | Analiza družine trilobitov. |
-| `analize/novi_grafi.py` | Analiza nove družine grafov H(k). |
-| `analize/vecji_grafi.py` | Analiza večjih kubičnih grafov. |
 | `arhiv/` | Prvotni načrt projekta. |
 
 ## Uporaba
@@ -92,9 +93,11 @@ Ponovni zagon analiz lahko prepiše njihove izhodne CSV-je in slike. Časi reše
 
 ## Poročilo
 
+```bash
 cd porocilo
 latexmk -pdf porocilo.tex
 cd ..
+```
 
 Dosedanje metode in rezultati so opisani v [poročilu](porocilo/porocilo.pdf). Izvorna datoteka je `porocilo/porocilo.tex`; za prevajanje morajo biti na voljo tudi slike iz mape `slike_rezultatov/`.
 
