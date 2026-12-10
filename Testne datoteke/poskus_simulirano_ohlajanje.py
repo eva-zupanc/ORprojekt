@@ -1,9 +1,14 @@
 import csv
 import time
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from simulirano_ohlajanje import simulirano_ohlajanje
 
-def shrani_v_csv(rezultat, cas, ime_datoteke='rezultati/rezultati_ohlajanja.csv'):
+def shrani_v_csv(rezultat, cas, ime_datoteke=Path(__file__).resolve().parent.parent / 'rezultati' / 'rezultati_ohlajanja.csv'):
     """Doda eno vrstico v CSV datoteko."""
     file_exists = os.path.isfile(ime_datoteke)
     

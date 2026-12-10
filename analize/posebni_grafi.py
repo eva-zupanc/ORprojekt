@@ -10,6 +10,9 @@ import csv
 import subprocess  # Omogoca zagon zunanjih programov, na primer plantri in nauty-geng.
 from pathlib import Path  # Olajsa sestavljanje poti do map in datotek ne glede na lokacijo projekta.
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import networkx as nx  
 from funkcija_c_ind_networkx import c_ind 
 
@@ -25,7 +28,7 @@ PREPISI_REZULTATE = False  # False: ne prepisuj obstojecega CSV; True: ponovno i
 PREVERI_2_REGULARNOST = True  # Preveri, ali je dobljeni inducirani podgraf na S 2-regularen.
 IZPIS_VSAKIH = 10  # Po toliko obdelanih grafih izpisi napredek in zapisi medpomnilnik CSV na disk.
 
-MAPA = Path(__file__).resolve().parent  # Absolutna pot do mape, kjer je shranjen ta program.
+MAPA = Path(__file__).resolve().parent.parent  # Absolutna pot do mape, kjer je shranjen ta program.
 PLANTRI = r"C:\msys64\ucrt64\bin\plantri.exe"  # Pot do namescenega generatorja plantri v Windows.
 
 

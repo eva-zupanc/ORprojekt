@@ -29,9 +29,9 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `funkcija_c_ind_networkx.py` | Referenčna implementacija s SciPy/HiGHS. |
 | `funkcija_gamma.py` | Natančen izračun γ₁,₂(G) in optimalne množice. |
 | `osnovni_grafi.py` | Preizkus na petih znanih kubičnih grafih. |
-| `posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
+| `analize/posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
 | `simulirano_ohlajanje.py` | Algoritem simuliranega ohlajanja. |
-| `poskus_simulirano_ohlajanje` | Zagon serije poskusov ohlajanja. |
+| `Testne datoteke/poskus_simulirano_ohlajanje.py` | Zagon serije poskusov ohlajanja. |
 | `analize/primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
 | `Testne datoteke/primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
 | `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
@@ -59,18 +59,18 @@ python "Testne datoteke/test_gamma_rustworkx.py"
 
 ### Posebne družine grafov
 
-V datoteki `posebni_grafi.py` nastavimo družino grafov, red in po potrebi girth ter poti do vhodnih datotek oziroma generatorjev. Nato zaženemo:
+V datoteki `analize/posebni_grafi.py` nastavimo družino grafov, red in po potrebi girth ter poti do vhodnih datotek oziroma generatorjev. Nato zaženemo:
 
 ```bash
-python posebni_grafi.py
+python analize/posebni_grafi.py
 ```
 
 ### Simulirano ohlajanje
 
-V datoteki `poskus_simulirano_ohlajanje` nastavimo rede grafov, število ponovitev in parametre ohlajanja, nato zaženemo:
+V datoteki `Testne datoteke/poskus_simulirano_ohlajanje.py` nastavimo rede grafov, število ponovitev in parametre ohlajanja, nato zaženemo:
 
 ```bash
-python poskus_simulirano_ohlajanje
+python Testne datoteke/poskus_simulirano_ohlajanje.py
 ```
 
 Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati/rezultati_ohlajanja.csv`. Za izbiro reševalnika preverimo import funkcije c_ind v `simulirano_ohlajanje.py`.
