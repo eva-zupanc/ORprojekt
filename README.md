@@ -42,7 +42,7 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
 | `posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
-| `porocilo.tex`, `porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
+| `porocilo/porocilo.tex`, `porocilo/porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
 | `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
 
 
@@ -90,6 +90,6 @@ Ponovni zagon analiz lahko prepiše njihove izhodne CSV-je in slike. Časi reše
 
 ## Poročilo
 
-Dosedanje metode in rezultati so opisani v [poročilu](porocilo.pdf). Izvorna datoteka je `porocilo.tex`; za prevajanje morajo biti na voljo tudi slike iz mape `slike_rezultatov/`.
+Dosedanje metode in rezultati so opisani v [poročilu](porocilo/porocilo.pdf). Izvorna datoteka je `porocilo/porocilo.tex`; za prevajanje morajo biti na voljo tudi slike iz mape `slike_rezultatov/`.
 
 Natančen ILP izračun določi optimum za posamezen graf, simulirano ohlajanje pa je hevristika za iskanje zanimivih grafov. Računalniški rezultati za končen vzorec ne predstavljajo splošnega dokaza domneve.
