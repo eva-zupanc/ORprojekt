@@ -37,14 +37,16 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
 | `analize/izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
-| `posebni_grafi/girth/`, `posebni_grafi/girth_geng/`, `posebni_grafi/planarni/`, `	posebni_grafi/snarki/`,`posebni_grafi/petersenovi/` | Podatki in rezultati za posebne družine grafov. |
-| `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
+| `posebni_grafi/` | Podatki in rezultati za snarke, planarne, Petersenove grafe in grafe z velikim girthom. |
 | `rezultati/povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
 | `rezultati/posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo/porocilo.tex`, `porocilo/porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
 | `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
-
+| `analize/trilobiti.py` | Analiza družine trilobitov. |
+| `analize/novi_grafi.py` | Analiza nove družine grafov H(k). |
+| `analize/vecji_grafi.py` | Analiza večjih kubičnih grafov. |
+| `arhiv/` | Prvotni načrt projekta. |
 
 ## Uporaba
 
@@ -70,7 +72,7 @@ python analize/posebni_grafi.py
 V datoteki `Testne datoteke/poskus_simulirano_ohlajanje.py` nastavimo rede grafov, število ponovitev in parametre ohlajanja, nato zaženemo:
 
 ```bash
-python Testne datoteke/poskus_simulirano_ohlajanje.py
+python "Testne datoteke/poskus_simulirano_ohlajanje.py"
 ```
 
 Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati/rezultati_ohlajanja.csv`. Za izbiro reševalnika preverimo import funkcije c_ind v `simulirano_ohlajanje.py`.
@@ -78,7 +80,7 @@ Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati/rezultat
 ### Primerjava parametrov, reševalnikov in grafični prikazi
 
 ```bash
-python python analize/primerjava_gamma.py
+python analize/primerjava_gamma.py
 python "Testne datoteke/primerjava_solverjev.py" --vecji
 python "Testne datoteke/optimizacija_scip.py"
 python analize/izris_rezultatov.py
@@ -89,6 +91,10 @@ Prvi program prebere `rezultati/rezultati_ohlajanja.csv` in ustvari `rezultati/r
 Ponovni zagon analiz lahko prepiše njihove izhodne CSV-je in slike. Časi reševanja so odvisni od računalnika, različic knjižnic in izbranih grafov.
 
 ## Poročilo
+
+cd porocilo
+latexmk -pdf porocilo.tex
+cd ..
 
 Dosedanje metode in rezultati so opisani v [poročilu](porocilo/porocilo.pdf). Izvorna datoteka je `porocilo/porocilo.tex`; za prevajanje morajo biti na voljo tudi slike iz mape `slike_rezultatov/`.
 
