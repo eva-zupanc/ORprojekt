@@ -37,7 +37,7 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
 | `analize/izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
-| `girth/`, `girth_geng/`, `planarni/`, `snarki/`, `petersenovi/` | Podatki in rezultati za posebne družine grafov. |
+| `posebni_grafi/girth/`, `posebni_grafi/girth_geng/`, `posebni_grafi/planarni/`, `	posebni_grafi/snarki/`,`posebni_grafi/petersenovi/` | Podatki in rezultati za posebne družine grafov. |
 | `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
 | `rezultati/povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
 | `rezultati/posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |

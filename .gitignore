@@ -15,14 +15,14 @@ __pycache__/
 
 # Generirane datoteke grafov
 grafi*.g6
-girth/*.g6
-girth/*.graph6
-snarki/*.g6
-snarki/*.graph6
-planarni/*.g6
-planarni/*.graph6
+posebni_grafi/girth/*.g6
+posebni_grafi/girth/*.graph6
+posebni_grafi/snarki/*.g6
+posebni_grafi/snarki/*.graph6
+posebni_grafi/planarni/*.g6
+posebni_grafi/planarni/*.graph6
 
-planarni/rezultati_planarni_2p26.csv
+posebni_grafi/planarni/rezultati_planarni_2p26.csv
 
 # Sistemske datoteke
 .DS_Store

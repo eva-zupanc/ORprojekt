@@ -48,7 +48,7 @@ def pripravi_podatke():
     if DRUZINA == "petersenovi":  # Petersenove grafe sestavimo neposredno, brez datoteke graph6.
         spodnja = PETERSEN_N.start  # Prva vrednost parametra n v izbranem obmocju.
         zgornja = PETERSEN_N.stop - 1  # Zadnja vkljucena vrednost n (zgornja meja range ni vkljucena).
-        pot_csv = MAPA / "petersenovi" / f"rezultati_petersenovi{spodnja}_{zgornja}.csv"  # Izhodna datoteka.
+        pot_csv = MAPA / "posebni_grafi" / "petersenovi" / f"rezultati_petersenovi{spodnja}_{zgornja}.csv"  # Izhodna datoteka.
 
         def iterator():  # Generator: grafe ustvarja sproti, enega za drugim.
             for n in PETERSEN_N:  # Sprehod skozi izbrane vrednosti parametra n.
@@ -58,8 +58,8 @@ def pripravi_podatke():
         return pot_csv, iterator(), ["graf", "n", "k", "c_ind", "delta"]  # Podatki za glavno zanko.
 
     if DRUZINA == "planarni":  # Planarne kubicne grafe pridobimo s programom plantri.
-        pot_g6 = MAPA / "planarni" / f"planarni{N}.g6"  # Pot do datoteke graph6 z grafi.
-        pot_csv = MAPA / "planarni" / f"rezultati_planarni{N}.csv"  # Pot do rezultatov.
+        pot_g6 = MAPA / "posebni_grafi" / "planarni" / f"planarni{N}.g6"  # Pot do datoteke graph6 z grafi.
+        pot_csv = MAPA / "posebni_grafi" / "planarni" / f"rezultati_planarni{N}.csv"  # Pot do rezultatov.
         if not pot_g6.exists():  # Generiranje je potrebno le, ce datoteke z grafi se ni.
             pot_g6.parent.mkdir(parents=True, exist_ok=True)  # Po potrebi ustvari mapo planarni.
             m = (N + 4) // 2  # Stevilo vozlisc triangulacije, katere dual ima N vozlisc.
@@ -67,16 +67,16 @@ def pripravi_podatke():
             subprocess.run([PLANTRI, "-dg", str(m), str(pot_g6)], check=True)  # Zazeni plantri in shrani g6.
 
     elif DRUZINA == "snarki":  # Snarke preberemo iz ze prenesene zbirke graph6.
-        pot_g6 = MAPA / "snarki" / f"snarki{N}.g6"  # Ime vhodne datoteke snarkov.
-        pot_csv = MAPA / "snarki" / f"rezultati_snarki{N}.csv"  # Ime izhodne datoteke rezultatov.
+        pot_g6 = MAPA / "posebni_grafi" / "snarki" / f"snarki{N}.g6"  # Ime vhodne datoteke snarkov.
+        pot_csv = MAPA / "posebni_grafi" / "snarki" / f"rezultati_snarki{N}.csv"  # Ime izhodne datoteke rezultatov.
 
     elif DRUZINA == "girth_zbirka":  # Grafe velikega girtha preberemo iz pripravljene zbirke.
-        pot_g6 = MAPA / "girth" / f"girth{N}_{GIRTH}.g6"  # Vhodna datoteka, dolocena z N in GIRTH.
-        pot_csv = MAPA / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"  # Izhodna datoteka CSV.
+        pot_g6 = MAPA / "posebni_grafi" / "girth" / f"girth{N}_{GIRTH}.g6"  # Vhodna datoteka, dolocena z N in GIRTH.
+        pot_csv = MAPA / "posebni_grafi" / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"  # Izhodna datoteka CSV.
 
     elif DRUZINA == "girth_geng":  # Za girth vsaj 5 grafe po potrebi ustvarimo z nauty-geng.
-        pot_g6 = MAPA / "girth_geng" / f"grafi{N}.g6"
-        pot_csv = MAPA / "girth_geng" / f"rezultati_girth{N}.csv"
+        pot_g6 = MAPA / "posebni_grafi" / "girth_geng" / f"grafi{N}.g6"
+        pot_csv = MAPA / "posebni_grafi" / "girth_geng" / f"rezultati_girth{N}.csv"
         if not pot_g6.exists():  # Ce grafov se ni na disku, jih generiramo.
             pot_g6.parent.mkdir(parents=True, exist_ok=True)
             print(f"Generiram kubicne grafe z girth >= 5, n={N} ...", flush=True)  # Izpis zacetka.
@@ -117,17 +117,17 @@ def main():
 
     # Najprej dolocimo pot rezultatov; tako jih ne prepisemo po nesreci.
     if DRUZINA == "petersenovi":  # Za Petersenove grafe ime temelji na obmocju parametra n.
-        pot_csv_pred = MAPA / "petersenovi" / (  # Sestavi pot do izhodne datoteke.
+        pot_csv_pred = MAPA / "posebni_grafi" / "petersenovi" / (  # Sestavi pot do izhodne datoteke.
             f"rezultati_petersenovi{PETERSEN_N.start}_{PETERSEN_N.stop - 1}.csv"
         )
     elif DRUZINA == "planarni":  # Primer za planarne grafe.
-        pot_csv_pred = MAPA / "planarni" / f"rezultati_planarni{N}.csv"
+        pot_csv_pred = MAPA / "posebni_grafi" / "planarni" / f"rezultati_planarni{N}.csv"
     elif DRUZINA == "snarki":  # Primer za snarke.
-        pot_csv_pred = MAPA / "snarki" / f"rezultati_snarki{N}.csv"
+        pot_csv_pred = MAPA / "posebni_grafi" / "snarki" / f"rezultati_snarki{N}.csv"
     elif DRUZINA == "girth_zbirka":  # Primer za prenesene zbirke velikega girtha.
-        pot_csv_pred = MAPA / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"
+        pot_csv_pred = MAPA / "posebni_grafi" / "girth" / f"rezultati_girth{N}_{GIRTH}.csv"
     elif DRUZINA == "girth_geng":  # Primer za grafe, ki jih generira nauty-geng.
-        pot_csv_pred = MAPA / "girth_geng" / f"rezultati_girth{N}.csv"
+        pot_csv_pred = MAPA / "posebni_grafi" / "girth_geng" / f"rezultati_girth{N}.csv"
     else:  # Neveljavna izbira druzine grafov.
         raise ValueError(f"Neznana druzina: {DRUZINA}")
 
