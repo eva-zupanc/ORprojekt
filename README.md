@@ -9,6 +9,7 @@ Projekt pri operacijskih raziskavah. Z računalniškimi metodami preverjamo domn
 - Iskanje grafov s čim manjšo razliko Δ(G) = c_ind(G) − n/2 s simuliranim ohlajanjem.
 - Izračun števila (1,2)-dominacije γ₁,₂(G) in primerjava s c_ind(G).
 - Primerjava hitrosti reševalnikov HiGHS in SCIP ter optimizacija nastavitev SCIP.
+- Oblikovanje močnejših domnev za posamezne družine kubičnih grafov na podlagi dobljenih rezultatov.
 
 ## Namestitev
 
@@ -29,8 +30,6 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `funkcija_gamma.py` | Natančen izračun γ₁,₂(G) in optimalne množice. |
 | `osnovni_grafi.py` | Preizkus na petih znanih kubičnih grafih. |
 | `posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
-| `snarki.py`, `planarni_grafi.py`, `petersenovi_grafi.py` | Programi za posamezne družine grafov. |
-| `velik_girth.py`, `velik_girth_6+.py` | Analiza grafov z velikim girthom. |
 | `simulirano_ohlajanje.py` | Algoritem simuliranega ohlajanja. |
 | `poskus_simulirano_ohlajanje` | Zagon serije poskusov ohlajanja. |
 | `primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
@@ -38,10 +37,13 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `optimizacija_scip.py` | Primerjava nastavitev SCIP. |
 | `izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
-| `girth/`, `planarni/`, `snarki/` | Podatki in rezultati za posebne družine grafov. |
+| `girth/`, `girth_geng/`, `planarni/`, `snarki/`, `petersenovi/` | Podatki in rezultati za posebne družine grafov. |
 | `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
+| `povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
+| `posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo.tex`, `porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
+
 
 ## Uporaba
 
