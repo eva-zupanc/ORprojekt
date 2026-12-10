@@ -39,8 +39,8 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
 | `girth/`, `girth_geng/`, `planarni/`, `snarki/`, `petersenovi/` | Podatki in rezultati za posebne družine grafov. |
 | `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
-| `povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
-| `posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
+| `rezultati/povzetki_posebnih_grafov.txt` | Povzetki rezultatov pregledanih posebnih družin grafov. |
+| `rezultati/posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo/porocilo.tex`, `porocilo/porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
 | `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
@@ -73,7 +73,7 @@ V datoteki `poskus_simulirano_ohlajanje` nastavimo rede grafov, število ponovit
 python poskus_simulirano_ohlajanje
 ```
 
-Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati_ohlajanja.csv`. Za izbiro reševalnika preverimo import funkcije c_ind v `simulirano_ohlajanje.py`.
+Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati/rezultati_ohlajanja.csv`. Za izbiro reševalnika preverimo import funkcije c_ind v `simulirano_ohlajanje.py`.
 
 ### Primerjava parametrov, reševalnikov in grafični prikazi
 
@@ -84,7 +84,7 @@ python "Testne datoteke/optimizacija_scip.py"
 python analize/izris_rezultatov.py
 ```
 
-Prvi program prebere `rezultati_ohlajanja.csv` in ustvari `rezultati/rezultati_gamma.csv`. Programa za merjenje hitrosti ustvarita `Testne datoteke/rezultati_solverjev.csv` in `Testne datoteke/rezultati_nastavitev_scip.csv`. Zadnji program iz obstoječih rezultatov pripravi slike v mapi `slike_rezultatov/`.
+Prvi program prebere `rezultati/rezultati_ohlajanja.csv` in ustvari `rezultati/rezultati_gamma.csv`. Programa za merjenje hitrosti ustvarita `Testne datoteke/rezultati_solverjev.csv` in `Testne datoteke/rezultati_nastavitev_scip.csv`. Zadnji program iz obstoječih rezultatov pripravi slike v mapi `slike_rezultatov/`.
 
 Ponovni zagon analiz lahko prepiše njihove izhodne CSV-je in slike. Časi reševanja so odvisni od računalnika, različic knjižnic in izbranih grafov.
 

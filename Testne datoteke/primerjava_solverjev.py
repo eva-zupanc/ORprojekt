@@ -68,7 +68,7 @@ def izmeri(funkcija, G):
 
 
 def grafi(vecji):
-    with (MAPA / 'rezultati_ohlajanja.csv').open(newline='', encoding='utf-8-sig') as f:
+    with (MAPA / 'rezultati' / 'rezultati_ohlajanja.csv').open(newline='', encoding='utf-8-sig') as f:
         for i, r in enumerate(csv.DictReader(f), 1):
             G = nx.from_graph6_bytes(r['graph6'].strip().encode('ascii'))
             yield f'ohlajanje_{i}', G, int(ast.literal_eval(r['c_ind'])[0])

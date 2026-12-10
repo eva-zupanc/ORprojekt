@@ -34,7 +34,7 @@ def main():
         ('Petersen', nx.petersen_graph(), 6),
         ('Franklin', nx.LCF_graph(12, [5, -5], 6), 6),
     ]
-    pot = Path(__file__).resolve().parent.parent / 'rezultati_ohlajanja.csv'
+    pot = Path(__file__).resolve().parent.parent / 'rezultati' / 'rezultati_ohlajanja.csv'
     if not pot.is_file():
         raise FileNotFoundError(f'Manjka datoteka {pot.name}')
     podatki = osnovni + list(grafi(True))

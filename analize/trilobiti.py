@@ -73,7 +73,7 @@ def izracun(ime, G, c_ind):
 
 
 def najmanjse_delte():
-    pot = MAPA / 'rezultati_ohlajanja.csv'
+    pot = MAPA / 'rezultati' / 'rezultati_ohlajanja.csv'
     delte = {}
     if pot.exists():
         with pot.open(encoding='utf-8-sig', newline='') as f:

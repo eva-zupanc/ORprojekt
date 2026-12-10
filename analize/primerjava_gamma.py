@@ -11,7 +11,7 @@ from funkcija_gamma import gamma_12
 from funkcija_c_ind_networkx import c_ind
 
 MAPA = Path(__file__).resolve().parent.parent
-VHOD = MAPA / 'rezultati_ohlajanja.csv'
+VHOD = MAPA / 'rezultati' / 'rezultati_ohlajanja.csv'
 IZHOD = MAPA / 'rezultati' / 'rezultati_gamma.csv'
 
 def main():

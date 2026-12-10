@@ -3,7 +3,7 @@ import time
 import os
 from simulirano_ohlajanje import simulirano_ohlajanje
 
-def shrani_v_csv(rezultat, cas, ime_datoteke='rezultati_ohlajanja.csv'):
+def shrani_v_csv(rezultat, cas, ime_datoteke='rezultati/rezultati_ohlajanja.csv'):
     """Doda eno vrstico v CSV datoteko."""
     file_exists = os.path.isfile(ime_datoteke)
     
@@ -43,4 +43,4 @@ if __name__ == "__main__":
             print(f"n = {n}, seme: {s}")
             print(f"  -> Najdena Delta: {rezultat['delta']}, c_ind: {rezultat['c_ind']}")
 
-    print("\nVsi poskusi zaključeni. Rezultati so v 'rezultati_ohlajanja.csv'.")
+    print("\nVsi poskusi zaključeni. Rezultati so v 'rezultati/rezultati_ohlajanja.csv'.")

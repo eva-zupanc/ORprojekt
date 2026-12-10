@@ -171,7 +171,7 @@ def main():
         print(besedilo)
 
         # Povzetek dodamo v skupno TXT datoteko.
-        pot_povzetkov = MAPA / "povzetki_posebnih_grafov.txt"
+        pot_povzetkov = MAPA / "rezultati" / "povzetki_posebnih_grafov.txt"
 
         with open(pot_povzetkov, "a", encoding="utf-8") as f:
             f.write(besedilo)
@@ -232,7 +232,7 @@ def main():
     # Shranimo povzetek v skupno TXT datoteko.
     from datetime import datetime
 
-    pot_povzetkov = MAPA / "povzetki_posebnih_grafov.txt"
+    pot_povzetkov = MAPA / "rezultati" / "povzetki_posebnih_grafov.txt"
 
     with open(pot_povzetkov, "a", encoding="utf-8") as f:
         f.write(f"\n{'=' * 50}\n")
