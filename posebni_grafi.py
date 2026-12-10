@@ -20,7 +20,7 @@ from funkcija_c_ind_networkx import c_ind
 DRUZINA = "petersenovi"  # Moznosti: "planarni", "snarki", "girth_geng", "girth_zbirka", "petersenovi".
 N = 32  # Stevilo vozlisc za izbrano druzino; pri Petersenovih grafih se uporablja PETERSEN_N.
 GIRTH = 8  # Najmanjsi girth v imenu datoteke za "girth_zbirka"; ne filtrira grafov samodejno.
-PETERSEN_N = range(20,31)  # Ustvari P(n,k) za n=31,32,33,34; tak graf ima 2*n vozlisc.
+PETERSEN_N = range(30,41)  # Ustvari P(n,k) za n=31,32,33,34; tak graf ima 2*n vozlisc.
 PREPISI_REZULTATE = False  # False: ne prepisuj obstojecega CSV; True: ponovno izracunaj in prepisi.
 PREVERI_2_REGULARNOST = True  # Preveri, ali je dobljeni inducirani podgraf na S 2-regularen.
 IZPIS_VSAKIH = 1000  # Po toliko obdelanih grafih izpisi napredek in zapisi medpomnilnik CSV na disk.

@@ -1182,3 +1182,11 @@ Stevilo pregledanih grafov: 129
 Najmanjsa delta: 6
 Stevilo grafov z najmanjso delto: 4
 Najboljsi grafi: [('P(20,2)', 40, 26, 6), ('P(22,2)', 44, 28, 6), ('P(22,5)', 44, 28, 6), ('P(22,9)', 44, 28, 6)]
+
+==================================================
+Datum: 30.11.2026 11:09
+Druzina: petersenovi, N = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+Stevilo pregledanih grafov: 184
+Najmanjsa delta: 9
+Stevilo grafov z najmanjso delto: 2
+Najboljsi grafi: [('P(31,2)', 62, 40, 9), ('P(31,15)', 62, 40, 9)]
