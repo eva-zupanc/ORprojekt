@@ -204,7 +204,7 @@ def main():
     p.add_argument('--poskusi',type=int,default=10)
     p.add_argument('--cas',type=float,default=15.,help='Sekunde na posamezen ILP')
     p.add_argument('--highs',action='store_true',help='Uporabi HiGHS tudi za c_ind')
-    p.add_argument('--izhod',type=Path,default=MAPA/'rezultati_vecji_grafi.csv')
+    p.add_argument('--izhod',type=Path,default=MAPA/'rezultati'/'rezultati_vecji_grafi.csv')
     p.add_argument('--slike',type=Path,default=MAPA/'slike_rezultatov')
     args=p.parse_args()
     if any(n<10 or n%2 for n in args.n) or args.poskusi<0 or args.cas<=0 or not math.isfinite(args.cas):

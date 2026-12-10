@@ -126,13 +126,13 @@ def main():
         rezultati.append(r)
         print(f"T_{n}: c_ind={r['c_ind']}, gamma={r['gamma_12']}, delta={r['delta']}, "
               f"delta ohlajanja={delte.get(n, '-')}", flush=True)
-    with (MAPA / 'rezultati_trilobiti.csv').open('w', newline='', encoding='utf-8') as f:
+    with (MAPA / 'rezultati' / 'rezultati_trilobiti.csv').open('w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=list(rezultati[0]))
         writer.writeheader()
         writer.writerows(rezultati)
     izris(rezultati, delte)
     print(f'Vseh {len(rezultati)-1} trilobitov se ujema s teorijo; Franklin: c_ind=6, gamma=6, delta=0.')
-    print('Shranjeno: rezultati_trilobiti.csv in slike_rezultatov/06_primerjava_trilobitov.*')
+    print('Shranjeno: rezultati/rezultati_trilobiti.csv in slike_rezultatov/06_primerjava_trilobitov.*')
 
 
 if __name__ == '__main__':

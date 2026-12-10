@@ -39,6 +39,7 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
 | `girth/`, `planarni/`, `snarki/` | Podatki in rezultati za posebne družine grafov. |
+| `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo.tex`, `porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
 
@@ -80,7 +81,7 @@ python optimizacija_scip.py
 python izris_rezultatov.py
 ```
 
-Prvi program prebere `rezultati_ohlajanja.csv` in ustvari `rezultati_gamma.csv`. Programa za merjenje hitrosti ustvarita `rezultati_solverjev.csv` in `rezultati_nastavitev_scip.csv`. Zadnji program iz obstoječih rezultatov pripravi slike v mapi `slike_rezultatov/`.
+Prvi program prebere `rezultati_ohlajanja.csv` in ustvari `rezultati/rezultati_gamma.csv`. Programa za merjenje hitrosti ustvarita `Testne datoteke/rezultati_solverjev.csv` in `Testne datoteke/rezultati_nastavitev_scip.csv`. Zadnji program iz obstoječih rezultatov pripravi slike v mapi `slike_rezultatov/`.
 
 Ponovni zagon analiz lahko prepiše njihove izhodne CSV-je in slike. Časi reševanja so odvisni od računalnika, različic knjižnic in izbranih grafov.
 

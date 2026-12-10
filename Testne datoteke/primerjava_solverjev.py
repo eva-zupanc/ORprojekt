@@ -98,7 +98,7 @@ def main():
     skupaj_h = skupaj_s = 0.0
     st = 0
     ime = 'rezultati_solverjev_highs.csv' if args.samo_highs else 'rezultati_solverjev.csv'
-    with (MAPA / ime).open('w', newline='', encoding='utf-8') as f:
+    with (MAPA / 'Testne datoteke' / ime).open('w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['graf', 'n', 'c_ind_highs', 'cas_highs_s', 'c_ind_scip', 'cas_scip_s'])
         for i, (oznaka, G, pricakovano) in enumerate(grafi(args.vecji), 1):

@@ -29,7 +29,7 @@ def shrani(fig, ime):
 
 def main():
     IZHOD.mkdir(exist_ok=True)
-    g = preberi('rezultati_gamma.csv')
+    g = preberi('rezultati/rezultati_gamma.csv')
     if not g:
         raise ValueError('Ni rezultatov gama.')
     skupine = defaultdict(list)
@@ -74,16 +74,16 @@ def main():
     fig.suptitle(f'Isti kubični graf: n={r["n"]}, seme={r["seme"]}, Δ={r["delta"]}\nObarvana vozlišča pripadajo izbrani množici S', fontsize=12)
     shrani(fig, '03_primer_podgrafov')
 
-    if (MAPA/'rezultati_solverjev.csv').exists():
-        rs = preberi('rezultati_solverjev.csv')
+    if (MAPA/'Testne datoteke'/'rezultati_solverjev.csv').exists():
+        rs = preberi('Testne datoteke/rezultati_solverjev.csv')
         rs = [r for r in rs if r.get('cas_scip_s') and r.get('cas_highs_s')]
         if rs:
             fig, ax = plt.subplots(figsize=(6.5,4))
             ax.bar(['HiGHS','SCIP'], [sum(float(r[k]) for r in rs) for k in ['cas_highs_s','cas_scip_s']], color=['#335b91','#b65d31'])
             ax.set(ylabel='Skupni čas (s)', title=f'Primerjava solverjev na {len(rs)} grafih'); ax.grid(axis='y',alpha=.2)
             shrani(fig, '04_primerjava_solverjev')
-    if (MAPA/'rezultati_nastavitev_scip.csv').exists():
-        rs = preberi('rezultati_nastavitev_scip.csv')
+    if (MAPA/'Testne datoteke'/'rezultati_nastavitev_scip.csv').exists():
+        rs = preberi('Testne datoteke/rezultati_nastavitev_scip.csv')
         casi = defaultdict(list)
         for r in rs:
             casi[(r['nastavitev'],r['graf'])].append(float(r['cas_s']))

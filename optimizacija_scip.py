@@ -8,6 +8,10 @@ from time import perf_counter
 
 import networkx as nx
 from pyscipopt import Model, quicksum, SCIP_PARAMSETTING as P
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'Testne datoteke'))
+
 from primerjava_solverjev import grafi, c_ind_highs
 
 MAPA = Path(__file__).resolve().parent
@@ -76,7 +80,7 @@ def main():
                 meritve[s].append(cas)
                 vrstice.append((ime, len(G), s, ponovitev, c, cas))
         print(f'{i}/{len(podatki)} {ime}: ' + ', '.join(f'{s}={median(t):.4f}s' for s,t in meritve.items()), flush=True)
-    with (MAPA/'rezultati_nastavitev_scip.csv').open('w', newline='', encoding='utf-8') as f:
+    with (MAPA/'Testne datoteke'/'rezultati_nastavitev_scip.csv').open('w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['graf','n','nastavitev','ponovitev','c_ind','cas_s'])
         w.writerows(vrstice)
@@ -87,7 +91,7 @@ def main():
     for s in sorted(skupaj, key=skupaj.get):
         print(f'{s}: {skupaj[s]:.4f} s; faktor proti default: {skupaj["default"]/skupaj[s]:.2f}x')
     print('Vse optimalne vrednosti se ujemajo s HiGHS.')
-    print('Rezultati: rezultati_nastavitev_scip.csv')
+    print('Rezultati: Testne datoteke/rezultati_nastavitev_scip.csv')
 
 
 if __name__ == '__main__':

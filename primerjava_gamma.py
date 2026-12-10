@@ -9,8 +9,7 @@ from funkcija_c_ind_networkx import c_ind
 
 MAPA = Path(__file__).resolve().parent
 VHOD = MAPA / 'rezultati_ohlajanja.csv'
-IZHOD = MAPA / 'rezultati_gamma.csv'
-
+IZHOD = MAPA / 'rezultati' / 'rezultati_gamma.csv'
 
 def main():
     with VHOD.open(encoding='utf-8-sig', newline='') as f:

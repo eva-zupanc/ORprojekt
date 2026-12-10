@@ -126,13 +126,13 @@ def main():
         r['k'] = k
         rezultati.append(r)
         print(f"H({k}): n={n}, c_ind={r['c_ind']}, gamma={r['gamma_12']}, delta={r['delta']}, delta ohlajanja={delte.get(n, '-')}", flush=True)
-    with (MAPA / 'rezultati_novi_grafi.csv').open('w', newline='', encoding='utf-8') as f:
+    with (MAPA / 'rezultati' / 'rezultati_novi_grafi.csv').open('w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(rezultati[0]))
         w.writeheader()
         w.writerows(rezultati)
     izris(rezultati, delte)
     print(f'Vseh {len(rezultati)} grafov H(k) se ujema s teorijo.')
-    print('Shranjeno: rezultati_novi_grafi.csv in slike_rezultatov/07_primerjava_H.*, 08_podgrafa_H1.*')
+    print('Shranjeno: rezultati/rezultati_novi_grafi.csv in slike_rezultatov/07_primerjava_H.*, 08_podgrafa_H1.*')
 
 
 if __name__ == '__main__':
