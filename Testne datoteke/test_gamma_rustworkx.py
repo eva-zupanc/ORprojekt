@@ -1,7 +1,11 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import networkx as nx
 import rustworkx as rx
 from funkcija_gamma import gamma_12
-
 
 def pretvori(G):
     H = rx.PyGraph(multigraph=False)

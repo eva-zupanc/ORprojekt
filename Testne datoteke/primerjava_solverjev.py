@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import milp, Bounds, LinearConstraint
 from scipy.sparse import csr_matrix, identity, vstack
 
-MAPA = Path(__file__).resolve().parent
+MAPA = Path(__file__).resolve().parent.parent
 
 
 def c_ind_highs(G):

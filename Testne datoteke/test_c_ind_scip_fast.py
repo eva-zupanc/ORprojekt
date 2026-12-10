@@ -1,5 +1,9 @@
 """Preveri SCIP brez rezov na osnovnih in vecjih kubicnih grafih."""
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import networkx as nx
 import rustworkx as rx
 from funkcija_c_ind import c_ind
@@ -30,7 +34,7 @@ def main():
         ('Petersen', nx.petersen_graph(), 6),
         ('Franklin', nx.LCF_graph(12, [5, -5], 6), 6),
     ]
-    pot = Path(__file__).resolve().parent / 'rezultati_ohlajanja.csv'
+    pot = Path(__file__).resolve().parent.parent / 'rezultati_ohlajanja.csv'
     if not pot.is_file():
         raise FileNotFoundError(f'Manjka datoteka {pot.name}')
     podatki = osnovni + list(grafi(True))

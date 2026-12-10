@@ -34,10 +34,10 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `simulirano_ohlajanje.py` | Algoritem simuliranega ohlajanja. |
 | `poskus_simulirano_ohlajanje` | Zagon serije poskusov ohlajanja. |
 | `primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
-| `primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
+| `Testne datoteke/primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
 | `optimizacija_scip.py` | Primerjava nastavitev SCIP. |
 | `izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
-| `test_c_ind_scip_fast.py`, `test_gamma.py`, `test_gamma_rustworkx.py` | Testiranje implementacij. |
+| `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
 | `girth/`, `planarni/`, `snarki/` | Podatki in rezultati za posebne družine grafov. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo.tex`, `porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
@@ -48,9 +48,9 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 
 ```bash
 python osnovni_grafi.py
-python test_c_ind_scip_fast.py
-python test_gamma.py
-python test_gamma_rustworkx.py
+python "Testne datoteke/test_c_ind_scip_fast.py"
+python "Testne datoteke/test_gamma.py"
+python "Testne datoteke/test_gamma_rustworkx.py"
 ```
 
 ### Posebne družine grafov
@@ -75,7 +75,7 @@ Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati_ohlajanj
 
 ```bash
 python primerjava_gamma.py
-python primerjava_solverjev.py --vecji
+python "Testne datoteke/primerjava_solverjev.py" --vecji
 python optimizacija_scip.py
 python izris_rezultatov.py
 ```
