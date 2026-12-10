@@ -6,10 +6,13 @@ import argparse
 import csv
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import networkx as nx
 from funkcija_gamma import gamma_12
 
-MAPA = Path(__file__).resolve().parent
+MAPA = Path(__file__).resolve().parent.parent
 
 
 def trilobit(n):

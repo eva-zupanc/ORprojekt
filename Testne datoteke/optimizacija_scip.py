@@ -10,11 +10,11 @@ import networkx as nx
 from pyscipopt import Model, quicksum, SCIP_PARAMSETTING as P
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'Testne datoteke'))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from primerjava_solverjev import grafi, c_ind_highs
 
-MAPA = Path(__file__).resolve().parent
+MAPA = Path(__file__).resolve().parent.parent
 NASTAVITVE = ('default', 'fast_presolve', 'fast_heuristics',
               'aggressive_heuristics', 'separation_off')
 

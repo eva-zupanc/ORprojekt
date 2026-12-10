@@ -3,6 +3,10 @@ import ast
 import csv
 from collections import defaultdict
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from statistics import median
 
 import matplotlib
@@ -10,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import networkx as nx
 
-MAPA = Path(__file__).resolve().parent
+MAPA = Path(__file__).resolve().parent.parent
 IZHOD = MAPA / 'slike_rezultatov'
 
 

@@ -32,10 +32,10 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `posebni_grafi.py` | Skupni program za analizo posebnih družin grafov. |
 | `simulirano_ohlajanje.py` | Algoritem simuliranega ohlajanja. |
 | `poskus_simulirano_ohlajanje` | Zagon serije poskusov ohlajanja. |
-| `primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
+| `analize/primerjava_gamma.py` | Izračun gama za grafe iz ohlajanja in primerjava s c_ind. |
 | `Testne datoteke/primerjava_solverjev.py` | Primerjava HiGHS in SCIP. |
-| `optimizacija_scip.py` | Primerjava nastavitev SCIP. |
-| `izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
+| `Testne datoteke/optimizacija_scip.py` | Primerjava nastavitev SCIP. |
+| `analize/izris_rezultatov.py` | Priprava grafikonov in izris izbranih podgrafov. |
 | `Testne datoteke/` | Testiranje implementacij in rezultati primerjave solverjev. |
 | `girth/`, `girth_geng/`, `planarni/`, `snarki/`, `petersenovi/` | Podatki in rezultati za posebne družine grafov. |
 | `rezultati/` | Rezultati analize gama, trilobitov, grafov H(k) in večjih kubičnih grafov. |
@@ -43,6 +43,7 @@ Za generiranje nekaterih posebnih družin grafov potrebujemo tudi zunanja progra
 | `posebni_delta1.txt` | Podatki o posebnih grafih z vrednostjo Δ(G) = 1. |
 | `slike_rezultatov/` | Grafični prikazi rezultatov (PNG in SVG). |
 | `porocilo.tex`, `porocilo.pdf` | Poročilo projekta v LaTeXu in PDF. |
+| `analize/` | Primerjava parametrov, analiza posebnih in večjih grafov ter grafični prikazi rezultatov. |
 
 
 ## Uporaba
@@ -77,10 +78,10 @@ Poskusi so lahko računsko zahtevni; rezultati se dodajajo v `rezultati_ohlajanj
 ### Primerjava parametrov, reševalnikov in grafični prikazi
 
 ```bash
-python primerjava_gamma.py
+python python analize/primerjava_gamma.py
 python "Testne datoteke/primerjava_solverjev.py" --vecji
-python optimizacija_scip.py
-python izris_rezultatov.py
+python "Testne datoteke/optimizacija_scip.py"
+python analize/izris_rezultatov.py
 ```
 
 Prvi program prebere `rezultati_ohlajanja.csv` in ustvari `rezultati/rezultati_gamma.csv`. Programa za merjenje hitrosti ustvarita `Testne datoteke/rezultati_solverjev.csv` in `Testne datoteke/rezultati_nastavitev_scip.csv`. Zadnji program iz obstoječih rezultatov pripravi slike v mapi `slike_rezultatov/`.

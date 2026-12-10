@@ -6,6 +6,10 @@ import argparse
 import csv
 import math
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from time import perf_counter
 
 import networkx as nx
@@ -15,7 +19,7 @@ from scipy.sparse import identity, vstack, csr_matrix
 from trilobiti import trilobit
 from novi_grafi import graf_H
 
-MAPA = Path(__file__).resolve().parent
+MAPA = Path(__file__).resolve().parent.parent
 
 
 def nakljucni_graf(n, seme):
