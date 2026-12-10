@@ -7,20 +7,20 @@ def shrani_v_csv(rezultat, cas, ime_datoteke='rezultati_ohlajanja.csv'):
     """Doda eno vrstico v CSV datoteko."""
     file_exists = os.path.isfile(ime_datoteke)
     
-    # Ključi, ki jih želimo v CSV (vrstni red je pomemben)
+    # Ključi, ki jih želimo v CSV
     polja = ['n', 'T0', 'T_min', 'alpha', 'L', 'seme', 'st_kratkih_ind_ciklov', 'c_ind', 'delta', 'graph6', 'cas']
     
     with open(ime_datoteke, mode='a', newline='') as file:
         writer = csv.DictWriter(file, fieldnames=polja)
         if not file_exists:
-            writer.writeheader() # Napiši glavo, če datoteka še ne obstaja
+            writer.writeheader()        # napiše glavo, če datoteka še ne obstaja
             
         rezultat['cas'] = cas
         writer.writerow(rezultat)
 
 if __name__ == "__main__":
-    # --- NASTAVITVE POSKUSA ---
-    velikosti_grafov = range(24, 67)  # Za katere n-je želimo iskati
+    # --- NASTAVITVE POSKUSA: poljubno spreminjamo ---
+    velikosti_grafov = range(24, 67)    # za katere n-je želimo iskati
     st_ponovitev = 5                    # kolikokrat poženemo za vsak n (različna semena)
     
     print("Začenjam serijo poskusov ...")
@@ -29,14 +29,15 @@ if __name__ == "__main__":
         for s in range(1, st_ponovitev + 1):
             print(f"Poganjam: n={n}, seme={s}")
             
-            # Poženemo simulacijo
+            # Poženemo simulacijo in pri tem beležimo čas izvajanja.
             zacetek = time.time()
 
             rezultat = simulirano_ohlajanje(n, T0=2.0, T_min=0.1, alpha=0.99, L=50, seme=s, beta=0.01)
-            
+            # Parametre pri simuliranem ohlajanju poljubno spreminjamo. 
+
             konec = time.time()
 
-            # Shranimo rezultat
+            # Shranimo rezultat ter porabljen čas v minutah.
             shrani_v_csv(rezultat, (konec-zacetek)/60)
             
             print(f"n = {n}, seme: {s}")
