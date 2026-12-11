@@ -1,0 +1,11 @@
+druzina,graf,n,c_ind,delta,gamma_12,gamma_minus_c_ind,S_gamma,graph6
+planarni,1,4,3,1,3,0,"[1, 2, 3]",C~
+planarni,1,6,4,1,3,-1,"[0, 2, 3]",EtTg
+planarni,512,18,10,1,10,0,"[2, 4, 6, 7, 9, 10, 12, 14, 16, 17]",QsP@H_OA?O_b?o?G_C??A??K??w
+planarni,830,18,10,1,10,0,"[1, 4, 5, 6, 7, 8, 11, 15, 16, 17]",QsP@@CRD?O@_?D?A?@O?A??S??w
+planarni,2174,18,10,1,10,0,"[0, 1, 2, 5, 12, 13, 14, 15, 16, 17]",QsP`?oOB?C?Q?O?G_CW?O?AC?CW
+girth_geng,1,14,8,1,8,0,"[0, 2, 3, 6, 7, 8, 9, 12]",M???FAW`agD_K_Q_?
+girth_geng,2,14,8,1,7,-1,"[1, 4, 5, 7, 9, 10, 11]",M??CBBOQcWAgM?H_?
+girth_geng,3,14,8,1,8,0,"[3, 4, 5, 6, 8, 11, 12, 13]",M??CB@WpD_@WJ?D_?
+girth_geng,3,18,10,1,10,0,"[0, 1, 4, 6, 7, 9, 10, 11, 12, 15]",Q??????wCoOoOWT?EG?U?BG?a_?
+girth_geng,26,22,12,1,12,0,"[1, 3, 5, 6, 9, 10, 13, 14, 15, 16, 18, 20]",U?????????[?e?`_IGA@_L??K_?Oo?E_?aG??Y??

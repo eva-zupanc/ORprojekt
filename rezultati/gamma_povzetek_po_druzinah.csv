@@ -1,0 +1,12 @@
+druzina,delta,gamma < c_ind,gamma = c_ind,gamma > c_ind,skupaj
+girth,3,257,1,0,258
+girth_geng,1,1,4,0,5
+girth_geng,2,155,6,0,161
+girth_geng,3,40015,2,0,40017
+petersenovi,2,11,0,0,11
+petersenovi,3,8,0,0,8
+planarni,1,1,4,0,5
+planarni,2,165,424,36,625
+planarni,3,34793,6506,49,41348
+snarki,2,1,0,0,1
+snarki,3,14,0,0,14
