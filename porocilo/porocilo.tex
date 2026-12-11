@@ -661,8 +661,7 @@ izhodišče za nadaljnje raziskovanje.
 \section{Simulirano ohlajanje}
 
 Za grafe večjega reda ($24\leq n\leq 66$), smo uporabili 
-tudi hevristično iskanje s \emph{simuliranim ohlajanjem}
-(angl. \emph{simulated annealing}). Postopek je v datoteki 
+tudi hevristično iskanje s \emph{simuliranim ohlajanjem}. Postopek je v datoteki 
 \verb|simulirano_ohlajanje.py|: začeli smo s povezanim enostavnim 
 kubičnim grafom, generiranim s knjižnico NetworkX, nato pa smo s 
 preklopi povezav ustvarjali nove kubične grafe. Pri tem smo pazili, 
@@ -672,60 +671,35 @@ Cilj iskanja je bil zmanjševanje vrednosti $\Delta(G)$. Ker je
 množica možnih vrednosti $\Delta(G)$ pri fiksnem $n$ majhna, smo 
 dodali še pomožni kriterij, in sicer smo v skladu z navodili izbrali 
 število kratkih induciranih ciklov, da iskanje lažje razlikuje med 
-podobno dobrimi kandidati. Manjše število kratkih induciranih ciklov (dolžine največ 5) smo
-uporabili kot hevristično vodilo; iz njega ne sledi nujno manjša
-vrednost $\Delta(G)$. Tako funkcija 
+podobno dobrimi kandidati. Grafi z majhnim številom kratkih ciklov so 
+namreč boljši kandidati za majhno $\Delta(G)$, saj so cikli daljši in 
+je v njih težje najti velik 2-regularen graf. Tako funkcija 
 \verb|simulirano_ohlajanje| odloči, ali nek graf sprejme ali ne 
 (Metropolisov kriterij), na podlagi vrednosti funkcije
 \[
 f(G) = \Delta(G) + \beta \cdot \text{število kratkih ciklov v G}.
 \]
-V našem poskusu (podrobnosti v datoteki \verb|Testne datoteke/poskus_simulirano_ohlajanje.py|) 
+V našem poskusu (podrobnosti o uporabljenih parametrih so v datoteki \verb|analize/poskus_simulirano_ohlajanje.py|) 
 smo za parameter $\beta$ izbrali vrednost $0.01$. Želeli smo namreč 
 preprečiti, da bi sekundarni kriterij prevladal nad primarnim, ki se 
-spreminja v celoštevilskih korakih, zato smo prispevek $\beta\cdot\text{število kratkih ciklov}$ ohraniti majhen.
-Ta prispevek je manjši od 1, če ima graf največ 99 takih ciklov;
-izbira parametra sama po sebi tega za vsak graf ne zagotavlja.
+spreminja v celoštevilskih korakih, zato smo prispevek 
+$\beta \cdot \text{število kratkih ciklov}$ obdržali pod 1 (kar z izbranim parametrom res velja za 
+grafe z največ 99 kratkimi cikli).
 
 Simulirano ohlajanje smo pognali na povezanih kubičnih grafih reda 
-od 24 do 66; zbrali smo 112 zapisov poskusov, praviloma po pet neodvisnih zagonov za posamezen red. Ohlajanje smo sprva 
-poskusili pognati tudi za višje rede, a smo zaradi časovne zahtevnosti poskus opustili.
-Za primerljivost poskusov smo shranjevali red grafa, njegov zapis v formatu graph6, 
+od 24 do 66, praviloma po pet neodvisnih zagonov za posamezen red. Poskus smo stestirali 
+tudi za $n=12$ in v vseh poskusih našli Franklinov graf z $\Delta = 0$ (teh grafov v nadaljni analizi nismo 
+upoštevali). Ohlajanje smo poskusili pognati tudi za višje rede, a smo zaradi časovne zahtevnosti poskus opustili. 
+Za primerljivost poskusov smo shranjevali red grafa, njegov zapis v formatu \texttt{graph6}, 
 vrednosti $c_{\mathrm{ind}}(G)$ in $\Delta(G)$, izbrano množico vozlišč $S$ ter čas 
 računanja v minutah. Rezultati so dostopni v datoteki \verb|rezultati/rezultati_ohlajanja.csv|.  
 
 Vrednost $\Delta(G)$ nikjer ni dosegla 0 ali 1: najmanjša najdena vrednost je 2 
 za $n \in \{24, \dots, 30\}$, nato pa približno linearno raste (4 pri 
-$n = 36$, 6 pri $n = 42$, 10 pri $n = 60$, 11 pri $n = 66$). Pri redih $54$, $60$ in $66$ je bila najmanjša najdena vrednost
-$c_{\mathrm{ind}}(G)$ enaka $2n/3$. Gre za opažanje na vzorcu iz
-simuliranega ohlajanja, ne za splošno spodnjo mejo za kubične grafe.
-Družini trilobitov in $H(k)$, ki ju obravnavamo v nadaljevanju,
-imata tudi pri večjih redih konstantni vrednosti $\Delta(G)$, zato
-splošna meja $\Delta(G)\geq n/6$ ne velja. Simulirano ohlajanje
-poda kandidate z majhno delto, ne pa dokaza o minimumu med vsemi
-grafi danega reda.
-
-Glede podobnosti s Franklinovim grafom ugotavljamo, da imajo dobljeni grafi 
-precej drugačno strukturo - mogoče je, da je prav to razlog, da $\Delta$ nikjer
-ni dosegla vrednosti 0 ali 1. Z dodatnim strukturnim pregledom smo ugotovili, da sta med vsemi dobljenimi grafi zgolj 2 dvodelna (eden pri 
-$n = 24$, drugi pri $n = 28$), tako kot Franklinov graf. Oba sta dosegla 
-$\Delta = 2$, kar je skladno z domnevo za ta dva grafa. Na drugi strani $\Delta = 2$ dosežejo tudi nekateri nedvodelni grafi na 
-$n \leq 30$ vozliščih. Ugotovimo tudi, da nobeden od obravnavanih grafov nima
-mostov. Grafi z $\Delta \leq 3$ imajo majhno število trikotnikov ($\leq 4$), a pri 
-tej ugotovitvi opozarjamo, da je to delno lahko posledica sekundarnega kriterija. 
-
-% Za vsak obravnavani red grafa bomo poskusili poiskati
-%najmanjšo doseženo vrednost $\Delta(G)$, shranili ustrezne grafe in jih primerjali s trilobiti ter Franklinovim grafom.
-%
-%\section{Način primerjave in preverjanje zanesljivosti}
-%
-%Pri rezultatih bomo dosledno ločevali med \emph{natančnim izračunom} optimuma za posamezen graf in \emph{hevristično najdenim}
-%grafom z majhno vrednostjo $\Delta(G)$. Simulirano ohlajanje ne zagotavlja, da smo našli najboljši graf med
-%vsemi kubičnimi grafi danega reda. Zato bomo poskuse z različnimi začetnimi grafi in naključnimi semeni
-%večkrat ponovili, zanimive kandidate pa vedno dodatno ovrednotili z natančnim celoštevilskim modelom.
-%
-% Posebej pomembne grafe bomo shranili v kompaktni
-%obliki, na primer v zapisu \texttt{graph6}, kar bo omogočalo ponovno preverjanje in prikaz najdenih primerov.
+$n = 36$, 6 pri $n = 42$, 10 pri $n = 60$, 11 pri $n = 66$). Zaradi izstopanja $n=42$ smo za 
+ta red grafov dodali še dva zagona, a se $\Delta$ ni spremenila. Pri $n =$ 54, 
+60 in 66 je najmanjši najdeni $c_{ind}$ enak $2n/3$, a zaradi že znanih protiprimerov (trilobiti in grafi H(k)) ne postavimo domneve $\Delta(G) \geq n/6$. Simulirano ohlajanje poda le zgornjo mejo za minimum $\Delta$, ne spodnje; pri večjih $n$ se zagoni med seboj razlikujejo za 1, zato pravi minimum morda sploh
+ni dosežen.
 
 \IfFileExists{../slike_rezultatov/02_najmanjsa_delta.png}{%
 \begin{figure}[htbp]
@@ -735,6 +709,21 @@ tej ugotovitvi opozarjamo, da je to delno lahko posledica sekundarnega kriterija
 \label{fig:ohlajanje-delta}
 \end{figure}}{\PackageWarningNoLine{porocilo}{Manjka slika 02_najmanjsa_delta.png}}
 
+\subsection{Ugotovitve na podlagi dobljenih rezultatov}
+
+Glede podobnosti s Franklinovim grafom ugotavljamo, da imajo dobljeni grafi 
+precej drugačno strukturo - mogoče je, da je prav to razlog, da $\Delta$ nikjer
+ni dosegla vrednosti 0 ali 1. S pomočjo datoteke \verb|strukturne_lastnosti.py| 
+smo ugotovili, da sta med vsemi dobljenimi grafi zgolj 2 dvodelna (eden pri  
+$n = 24$, drugi pri $n = 28$), tako kot Franklinov graf. Oba sta dosegla 
+$\Delta = 2$, kar napelje na idejo, da bi domneva veljala za dvodelne grafe, 
+a na drugi strani $\Delta = 2$ dosežejo tudi nekateri nedvodelni grafi na 
+$n \leq 30$ vozliščih. Ugotovimo tudi, da nobeden od obravnavanih grafov nima
+mostov. Prav tako je vidno, da imajo grafi z $\Delta \leq 3$ majhno število 
+trikotnikov ($\leq 4$), a pri tej ugotovitvi opozarjamo, da je to delno lahko 
+posledica sekundarnega kriterija. 
+
+Glede na to, da se dobljene $\Delta$ pri posameznem redu razlikujejo do 2, bi za natančnejše ugotovitve potrebovali več zagonov ali daljše ohlajanje. 
 
 \section{Primerjava s parametrom $\gamma_{1,2}(G)$}
 \label{sec:gamma12}
@@ -857,8 +846,7 @@ ne moremo določiti samo iz reda grafa in vrednosti $c_{\mathrm{ind}}(G)$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.86\textwidth]{../slike_rezultatov/01_primerjava_gamma.png}
-\caption{Vrednosti obeh parametrov za grafe iz simuliranega ohlajanja.
-Črtkana črta predstavlja $n/2$.}
+\caption{Vrednosti obeh parametrov za grafe iz simuliranega ohlajanja.}
 \label{fig:gamma-primerjava}
 \end{figure}}{\PackageWarningNoLine{porocilo}{Manjka slika 02_najmanjsa_delta.png}}
 
@@ -983,8 +971,8 @@ $\gamma_{1,2}(G)\leq c_{\mathrm{ind}}(G)$, sledi
 $c_{\mathrm{ind}}(G)\geq n/2$ za obravnavani graf.
 Vendar te primerjave ne moremo posplošiti na vse kubične grafe.
 Erveš in Tepeh sta v članku \emph{Induced cycles vertex number and
-(1,2)-domination in cubic graphs} (2026) opisala družino trilobitov,
-pri katerih je gama večja od $c_{\mathrm{ind}}$.
+(1,2)-domination in cubic graphs} (2026) opisali družino trilobitov,
+pri katerih je $\gamma_{1,2}$ večja od $c_{\mathrm{ind}}$.
 V predobjavi M. Knorja, J. Sedlar in R. Škrekovskega
 \emph{Counterexamples to two conjectures on (1,2)-domination in cubic graphs}
 (2026, \href{https://arxiv.org/abs/2608.17851}{arXiv:2608.17851}) so
@@ -1007,7 +995,7 @@ vrnjenih množic vozlišč.
 \subsection{Trilobiti}
 
 Erveš in Tepeh sta za trilobite $T_n$ s sodim redom $n\geq10$
-izpeljala formuli
+izpeljali formuli
 \[
  c_{\mathrm{ind}}(T_n)=\frac n2+1,\qquad
  \gamma_{1,2}(T_n)=\frac n2+2.
@@ -1024,7 +1012,7 @@ parametra enaka 6 in $\Delta(G)=0$.
 Knor, Sedlar in Škrekovski so opisali tudi neskončno družino grafov,
 ki niso trilobiti in pri katerih velja $\gamma_{1,2}>c_{\mathrm{ind}}$.
 V naši programski konstrukciji \verb|analize/novi_grafi.py| označujemo
-grafe z $H(k)$, kjer je $k\geq1$ in $n=16+4k$.
+grafe s $H(k)$, kjer je $k\geq1$ in $n=16+4k$.
 Za to družino veljata formuli
 \[
  c_{\mathrm{ind}}(H(k))=\frac n2+2,\qquad
@@ -1052,9 +1040,7 @@ $H(11)$ & 60 & 32 & 33 & 2 \\
 \end{tabular}
 \end{table}
 
-Podrobni rezultati so v datotekah\par
-\noindent\verb|rezultati/rezultati_trilobiti.csv|\par
-\noindent\verb|rezultati/rezultati_novi_grafi.csv|.
+Podrobni rezultati so v datotekah \verb|rezultati/rezultati_trilobiti.csv| in \verb|rezultati/rezultati_novi_grafi.csv|.
 
 \IfFileExists{../slike_rezultatov/07_primerjava_H.png}{%
 \begin{figure}[htbp]
@@ -1133,13 +1119,6 @@ Rezultati, meje in časi so shranjeni v datotekah
 \clearpage
 \section{Sklepi in zaključno poročilo}
 
-%Končni rezultat projekta bo delujoč program za izračun $c_{\mathrm{ind}}(G)$, skupaj z računalniškimi poskusi na izbranih
-%družinah grafov in z rezultati hevrističnega iskanja. Pripraviti želimo preglednico najmanjših najdenih vrednosti $\Delta(G)$ po
-%številu vozlišč, opise oziroma zapise najbolj zanimivih grafov ter primerjavo s poznanimi primeri. Če bomo
-%našli protiprimer domnevi \ref{domneva}, ga bomo posebej izpostavili in preverili z natančnim optimizacijskim postopkom. 
-
-
-
 \begin{table}[htbp]
 \centering
 \small
@@ -1180,7 +1159,7 @@ Z optimizacijo reševalnika SCIP smo na testnem vzorcu dosegli
 2,43-kratno pohitritev glede na vsoto median časov. Pravilnost glavne implementacije
 smo preverili na 123 grafih. Simulirano ohlajanje se je izkazalo
 kot uporabno hevristično orodje, vendar je pri večjih redih težko
-najti grafe z delto, primerljivo s strukturiranimi družinami.
+najti grafe z $\Delta$, primerljivo s strukturiranimi družinami.
 
 Primerjava z gamo daje uporabno spodnjo mejo za $c_{\mathrm{ind}}(G)$,
 kadar velja $\gamma_{1,2}(G)\leq c_{\mathrm{ind}}(G)$. Naš vzorec
@@ -1200,7 +1179,6 @@ računanje oziroma dokazovanje mej za večje grafe.
 \item R. Erveš in A. Tepeh, \emph{Induced cycles vertex number and (1,2)-domination in cubic graphs}, Applied Mathematics and Computation 510 (2026), 129700. \href{https://doi.org/10.1016/j.amc.2025.129700}{DOI: 10.1016/j.amc.2025.129700}.
 \item M. Knor, J. Sedlar in R. Škrekovski, \emph{Counterexamples to two conjectures on (1,2)-domination in cubic graphs}, predobjava (2026), \href{https://arxiv.org/abs/2608.17851v2}{arXiv:2608.17851v2}.
 \item House of Graphs, zbirka grafov: \url{https://houseofgraphs.org/}.
-\item Repozitorij projekta: \url{https://github.com/eva-zupanc/ORprojekt}.
 \end{itemize}
 
 \end{document}
