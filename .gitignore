@@ -27,3 +27,7 @@ posebni_grafi/planarni/rezultati_planarni_2p26.csv
 # Sistemske datoteke
 .DS_Store
 Thumbs.db
+
+# Generirane datoteke grafov
+*.g6
+*.graph6
