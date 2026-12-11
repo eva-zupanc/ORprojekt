@@ -679,9 +679,9 @@ je v njih težje najti velik 2-regularen graf. Tako funkcija
 \[
 f(G) = \Delta(G) + \beta \cdot \text{število kratkih ciklov v G}.
 \]
-V našem poskusu (podrobnosti o uporabljenih parametrih so v datoteki \verb|analize/poskus_simulirano_ohlajanje.py|) 
+V našem poskusu (podrobnosti v datoteki \verb|analize/poskus_simulirano_ohlajanje.py|) 
 smo za parameter $\beta$ izbrali vrednost $0.01$. Želeli smo namreč 
-preprečiti, da bi sekundarni kriterij prevladal nad primarnim, ki se 
+preprečiti, da sekundarni kriterij ne bi prevladal nad primarnim, ki se 
 spreminja v celoštevilskih korakih, zato smo prispevek 
 $\beta \cdot \text{število kratkih ciklov}$ obdržali pod 1 (kar z izbranim parametrom res velja za 
 grafe z največ 99 kratkimi cikli).
@@ -1040,7 +1040,9 @@ $H(11)$ & 60 & 32 & 33 & 2 \\
 \end{tabular}
 \end{table}
 
-Podrobni rezultati so v datotekah \verb|rezultati/rezultati_trilobiti.csv| in \verb|rezultati/rezultati_novi_grafi.csv|.
+Podrobni rezultati so v datotekah\par
+\noindent\verb|rezultati/rezultati_trilobiti.csv|\par
+\noindent\verb|rezultati/rezultati_novi_grafi.csv|.
 
 \IfFileExists{../slike_rezultatov/07_primerjava_H.png}{%
 \begin{figure}[htbp]
@@ -1172,6 +1174,14 @@ Rezultati podpirajo osrednjo domnevo $c_{\mathrm{ind}}(G)\geq n/2$,
 nikakor pa je ne dokazujejo. Nadaljnje raziskovanje bi lahko usmerili
 v strukturne lastnosti grafov z majhno delto in v učinkovitejše
 računanje oziroma dokazovanje mej za večje grafe.
+
+\section*{Izjava o uporabi umetne inteligence}
+
+Pri delu smo si pomagali z orodji umetne inteligence
+(Claude, DeepSeek in ChatGPT): uporabljeni so bili za pisanje programske kode
+ter oblikovanje in pisanje poročila. Delovanje kode smo preverili sami. Izjavljamo, da smo 
+dobljene rezultate kritično pregledali in interpretirali sami, prav tako so ugotovitve
+v poročilu rezultat našega razumevanja in analize.
 
 \section{Literatura in viri}
 
