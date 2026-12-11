@@ -11,6 +11,7 @@
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{placeins}
 
 \geometry{left=2.35cm,right=2.35cm,top=2.15cm,bottom=2.15cm}
@@ -114,7 +115,21 @@ Franklinov graf & 12 & 6 & 0\\
 \end{table}
 
 Pri prvih štirih grafih smo dobili vrednost $\Delta(G)=1$, pri Franklinovem grafu pa $\Delta(G)=0$.
-Franklinov graf tako predstavlja doslej najdeni primer z najmanjšo vrednostjo $\Delta(G)$, zato bi morali za ovržbo domneve najti kubični graf, katerega $\Delta(G) < 0$, oziroma ugotoviti, ali takšen graf sploh obstaja. Zato smo raziskovanje nadaljevali na večjih in strukturno različnih družinah kubičnih grafov.
+Franklinov graf tako predstavlja doslej najdeni primer z najmanjšo vrednostjo $\Delta(G)$, zato bi morali za ovržbo domneve najti kubični graf, katerega $\Delta(G) < 0$, oziroma ugotoviti, ali takšen graf sploh obstaja. 
+
+Dobljene vrednosti smo dodatno preverili z neodvisnim
+izčrpnim pregledom vseh podmnožic vozlišč. Na sliki
+\ref{fig:osnovni-cind} so z modro barvo označena
+vozlišča največjih induciranih 2-regularnih podgrafov.
+Vsako označeno vozlišče ima natanko dva označena
+soseda. Vseh pet vrednosti se ujema z rezultati ILP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../slike_rezultatov/osnovni_grafi_cind.pdf}
+    \caption{Največji inducirani 2-regularni podgrafi petih osnovnih kubičnih grafov.}
+    \label{fig:osnovni-cind}
+\end{figure}
 
 \section{Optimizacija reševalnika ILP}
 \label{sec:optimizacija-ilp}
@@ -771,6 +786,20 @@ Franklinov graf & 12 & 6 & 6 \\
 \hline
 \end{tabular}
 \end{table}
+
+Optimalnost $(1,2)$-dominantnih množic smo neodvisno
+preverili z izčrpnim pregledom vseh podmnožic vozlišč.
+Na sliki \ref{fig:osnovni-gamma} so z rdečo barvo
+označena vozlišča najmanjših $(1,2)$-dominantnih
+množic. Dobljene vrednosti se ujemajo z rezultati ILP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../slike_rezultatov/osnovni_grafi_gamma.pdf}
+    \caption{Najmanjše $(1,2)$-dominantne množice
+    petih osnovnih kubičnih grafov.}
+    \label{fig:osnovni-gamma}
+\end{figure}
 
 \subsection{Rezultati za grafe iz simuliranega ohlajanja}
 

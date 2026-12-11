@@ -31,3 +31,5 @@ Thumbs.db
 # Generirane datoteke grafov
 *.g6
 *.graph6
+
+*.synctex(busy)
