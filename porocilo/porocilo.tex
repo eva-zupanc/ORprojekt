@@ -871,7 +871,105 @@ $(1,2)$-dominantna množica (desno) na istem kubičnem grafu.}
 \label{fig:gamma-podgrafi}
 \end{figure}}{\PackageWarningNoLine{porocilo}{Manjka slika 03_primer_podgrafov.png}}
 
-\subsection{Povezava z domnevo}
+\subsection{Primerjava parametrov pri posebnih družinah grafov}
+
+Ker nas zanimajo predvsem grafi z majhno vrednostjo
+$\Delta(G)$, smo parameter $\gamma_{1,2}(G)$ dodatno
+izračunali za posebne kubične grafe z vrednostmi
+$\Delta(G)\in\{1,2,3\}$. Pri tem smo opazovali razliko
+
+\[
+d(G)=\gamma_{1,2}(G)-c_{\mathrm{ind}}(G).
+\]
+
+Rezultati so predstavljeni v tabeli \ref{tab:gamma-posebni}.
+Pri analizi smo znotraj posameznih družin odstranili
+ponovljene zapise graph6.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Primerjava parametrov pri posebnih družinah
+kubičnih grafov.}
+\label{tab:gamma-posebni}
+\begin{tabular}{lrrrrr}
+\hline
+Družina & $\Delta$ & $\gamma<c_{\mathrm{ind}}$
+& $\gamma=c_{\mathrm{ind}}$
+& $\gamma>c_{\mathrm{ind}}$ & Skupaj \\
+\hline
+Girth (zbirke) & 3 & 257 & 1 & 0 & 258 \\
+Girth (geng) & 1 & 1 & 4 & 0 & 5 \\
+             & 2 & 155 & 6 & 0 & 161 \\
+             & 3 & 40015 & 2 & 0 & 40017 \\
+\hline
+Petersenovi & 2 & 11 & 0 & 0 & 11 \\
+            & 3 & 8 & 0 & 0 & 8 \\
+\hline
+Ravninski & 1 & 1 & 4 & 0 & 5 \\
+          & 2 & 165 & 424 & 36 & 625 \\
+          & 3 & 34793 & 6506 & 49 & 41348 \\
+\hline
+Snarki & 2 & 1 & 0 & 0 & 1 \\
+       & 3 & 14 & 0 & 0 & 14 \\
+\hline
+Skupaj & & 75421 & 6947 & 85 & 82453 \\
+\hline
+\end{tabular}
+\end{table}
+
+Med obravnavanimi grafi smo našli 85 primerov,
+pri katerih velja $\gamma_{1,2}(G)>c_{\mathrm{ind}}(G)$.
+Vsi so ravninski in 2-povezani, vendar nobeden ni
+3-povezan. Od tega jih ima 36 vrednost $\Delta(G)=2$,
+preostalih 49 pa $\Delta(G)=3$. Pri vseh velja
+
+\[
+\gamma_{1,2}(G)=c_{\mathrm{ind}}(G)+1.
+\]
+
+Najmanjši trije takšni grafi imajo 18 vozlišč,
+pri čemer je $c_{\mathrm{ind}}(G)=11$ in
+$\gamma_{1,2}(G)=12$.
+
+V obravnavanem vzorcu smo opazili, da se z večanjem
+vrednosti $\Delta$ povečuje delež grafov, pri katerih
+je $\gamma_{1,2}(G)<c_{\mathrm{ind}}(G)$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {../rezultati/slike_gamma/gamma_po_delti.png}
+    \caption{Deleži grafov glede na primerjavo
+    parametrov pri različnih vrednostih $\Delta$.}
+    \label{fig:gamma-posebni-delta}
+\end{figure}
+
+Zanimivo je, da med obravnavanimi 3-povezanimi
+ravninskimi kubičnimi grafi nismo našli primera,
+pri katerem bi veljalo
+$\gamma_{1,2}(G)>c_{\mathrm{ind}}(G)$.
+Na podlagi tega oblikujemo naslednjo domnevo.
+
+\begin{proposition}
+Za vsak 3-povezan ravninski kubični graf $G$ velja
+\[
+\gamma_{1,2}(G)\leq c_{\mathrm{ind}}(G).
+\]
+\end{proposition}
+
+Opazili smo tudi, da pri nobenem izmed 85 najdenih
+protiprimerov razlika med parametroma ni večja od 1.
+Obe ugotovitvi predstavljata izhodišče za nadaljnje
+raziskovanje, saj smo parameter $\gamma_{1,2}(G)$
+računali le za izbrane grafe z majhnimi vrednostmi
+$\Delta(G)$.
+
+\subsection{Povezava s spodnjo mejo za $c_{\mathrm{ind}}(G)$}
+
+V nadaljevanju se vrnemo k prvotni domnevi
+\ref{domneva}, da za vsak kubični graf reda $n$
+velja $c_{\mathrm{ind}}(G)\geq n/2$.
 
 Za kubični graf velja $\gamma_{1,2}(G)\geq n/2$. Če je $D$
 $(1,2)$-dominantna množica, ima namreč vsako vozlišče v $D$ največ
