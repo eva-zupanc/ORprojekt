@@ -640,6 +640,62 @@ Vse tri domneve so skladne z dobljenimi računalniškimi
 rezultati, vendar jih ti ne dokazujejo. Predstavljajo
 izhodišče za nadaljnje raziskovanje.
 
+\section{Simulirano ohlajanje}
+
+Za grafe večjega reda ($24\leq n\leq 66$), smo uporabili 
+tudi hevristično iskanje s \emph{simuliranim ohlajanjem}
+(angl. \emph{simulated annealing}). Postopek je v datoteki 
+\verb|simulirano_ohlajanje.py|: začeli smo s povezanim enostavnim 
+kubičnim grafom, zgeneriranim s knjižnico NetworkX, nato pa smo s 
+preklopi povezav ustvarjali nove kubične grafe. Pri tem smo pazili, 
+da graf ostane enostaven, povezan in 3-regularen.
+
+Cilj iskanja je bil zmanjševanje vrednosti $\Delta(G)$. Ker je 
+množica možnih vrednosti $\Delta(G)$ pri fiksnem $n$ majhna, smo 
+dodali še pomožni kriterij, in sicer smo v skladu z navodili izbrali 
+število kratkih induciranih ciklov, da iskanje lažje razlikuje med 
+podobno dobrimi kandidati. Grafi z majhnim številom kratkih ciklov so 
+namreč boljši kandidati za majhno $\Delta(G)$, saj so cikli daljši in 
+je v njih težje najti velik 2-regularen graf. Tako funkcija 
+\verb|simulirano_ohlajanje|odloči, ali nek graf sprejme ali ne 
+(Metropolisov kriterij), na podlagi vrednosti funkcije
+\[
+f(G) = \Delta(G) + \beta \cdot \text{število kratkih ciklov v G}.
+\]
+V našem poskusu (podrobnosti v datoteki \verb|poskus_simulirano_ohlajanje.py|) 
+smo za parameter $\beta$ izbrali vrednost $0.01$. Želeli smo namreč 
+preprečiti, da bi sekundarni kriterij prevladal nad primarnim, ki se 
+spreminja v celoštevilskih korakih, zato smo prispevek 
+$\beta \cdot \text{število kratkih ciklov}$ obdržali pod 1 (kar res velja za 
+grafe z največ 99 kratkimi cikli, več pa jih v obravnavanih grafih nismo pričakovali).
+
+Simulirano ohlajanje smo pognali na povezanih kubičnih grafih reda 
+od 24 do 66, praviloma po 5 neodvisnih zagonov za vsak $n$. Ohlajanje smo sprva 
+poskusili pognati tudi za višje rede, a smo zaradi časovne zahtevnosti poskus opustili.
+Za primerljivost poskusov smo shranjevali red grafa, njegov zapis v formatu graph6, 
+vrednosti $c_{\mathrm{ind}}(G)$ in $\Delta(G)$, izbrano množico vozlišč $S$ ter čas 
+računanja v minutah. Rezultati so dostopni v datoteki \verb|rezultati_ohlajanja.py|.  
+
+Vrednost $\Delta(G)$ nikjer ni dosegla 0 ali 1: najmanjša najdena vrednost je 2 
+za $n \in \{24, \dots, 30\}$, nato pa približno linearno raste (4 pri 
+$n = 36$, 6 pri $n = 42$, 10 pri $n = 60$, 11 pri $n = 66$). Pri $n =$ 54, 
+60 in 66 je najmanjši najdeni $c_{ind}$ enak $2n/3$, zato sklepamo, da bi 
+za $n \geq 54$ lahko veljalo $\Delta(G) \geq n/6$. Domneva ni dokazana, ker 
+simulirano ohlajanje poda le zgornjo mejo za minimum $\Delta$, ne spodnje. 
+Pri večjih $n$ se zagoni med seboj razlikujejo za 1, zato pravi minimum morda 
+ni dosežen.
+
+Glede podobnosti s Franklinovim grafom ugotavljamo, da imajo dobljeni grafi 
+precej drugačno strukturo - mogoče je, da je prav to razlog, da $\Delta$ nikjer
+ni dosegla vrednosti 0 ali 1. S pomočjo datoteke \verb|strukturne_lastnosti.py| 
+smo ugotovili, da sta med vsemi dobljenimi grafi zgolj 2 dvodelna (eden pri 
+$n = 24$, drugi pri $n = 28$), tako kot Franklinov graf. Oba sta dosegla 
+$\Delta = 2$, kar napelje na idejo, da bi domneva veljala za dvodelne grafe, 
+a na drugi strani $\Delta = 2$ dosežejo tudi nekateri nedvodelni grafi na 
+$n \leq 30$ vozliščih. Ugotovimo tudi, da nobeden od obravnavanih grafov nima
+mostov. Grafi z $\Delta \leq 3$ imajo majhno število trikotnikov ($\leq 4$), a pri 
+tej ugotovitvi opozarjamo, da je to delno lahko posledica sekundarnega kriterija. 
+
 % Za vsak obravnavani red grafa bomo poskusili poiskati
 %najmanjšo doseženo vrednost $\Delta(G)$, shranili ustrezne grafe in jih primerjali s trilobiti ter Franklinovim grafom.
 %
@@ -650,8 +706,7 @@ izhodišče za nadaljnje raziskovanje.
 %vsemi kubičnimi grafi danega reda. Zato bomo poskuse z različnimi začetnimi grafi in naključnimi semeni
 %večkrat ponovili, zanimive kandidate pa vedno dodatno ovrednotili z natančnim celoštevilskim modelom.
 %
-%Za primerljivost poskusov bomo shranjevali red grafa, njegovo družino, vrednosti $c_{\mathrm{ind}}(G)$ in $\Delta(G)$, izbrano množico
-%vozlišč $S$ ter po možnosti tudi čas računanja. Posebej pomembne grafe bomo shranili v kompaktni
+% Posebej pomembne grafe bomo shranili v kompaktni
 %obliki, na primer v zapisu \texttt{graph6}, kar bo omogočalo ponovno preverjanje in prikaz najdenih primerov.
 
 \section{Primerjava s parametrom $\gamma_{1,2}(G)$}
